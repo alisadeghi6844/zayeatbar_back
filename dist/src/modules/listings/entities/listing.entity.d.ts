@@ -1,0 +1,37 @@
+import { UuidBaseEntity } from '../../../common/entities/uuid-base.entity';
+import { ListingPriceType, ListingPriceUnit, ListingStatus, ListingType } from '../../../common/enums';
+import { User } from '../../users/entities/user.entity';
+import { Category } from '../../category/entities';
+import { ListingMedia } from './listing-media.entity';
+import { ListingAttributeValue } from './listing-attribute-value.entity';
+export declare class Listing extends UuidBaseEntity {
+    title: string;
+    type: ListingType;
+    status: ListingStatus;
+    ownerId: string;
+    owner: User;
+    categoryId: string;
+    category: Category;
+    quantity: string;
+    unit: string;
+    description?: string | null;
+    province: string;
+    city: string;
+    priceType: ListingPriceType;
+    priceAmount?: number | null;
+    priceUnit?: ListingPriceUnit | null;
+    currency: string;
+    isFeatured: boolean;
+    isActive: boolean;
+    viewsCount: number;
+    contactsCount: number;
+    sortScore: number;
+    publishedAt?: Date | null;
+    expiresAt?: Date | null;
+    rejectReason?: string | null;
+    reviewedAt?: Date | null;
+    reviewedByAdminId?: string | null;
+    reviewedByAdmin?: User | null;
+    media: ListingMedia[];
+    attributes: ListingAttributeValue[];
+}
