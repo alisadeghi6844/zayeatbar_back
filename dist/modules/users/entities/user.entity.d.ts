@@ -1,0 +1,34 @@
+import { UuidBaseEntity } from '../../../common/entities/uuid-base.entity';
+import { SystemRole, UserMarketSide, UserType, UserVerificationLevel } from '../../../common/enums';
+import { RefreshToken } from '../../auth/entities/refresh-token.entity';
+import { StoredFile } from '../../files/entities';
+export declare class User extends UuidBaseEntity {
+    phone: string;
+    email?: string;
+    nationalCode?: string;
+    password?: string;
+    avatarFileId?: string | null;
+    avatarFile?: StoredFile | null;
+    avatarPath?: string;
+    firstName?: string;
+    lastName?: string;
+    userType: UserType;
+    companyName?: string;
+    companyNationalId?: string;
+    role?: string;
+    description?: string | null;
+    marketSide?: UserMarketSide | null;
+    isVerified: boolean;
+    verificationLevel: UserVerificationLevel;
+    isActive: boolean;
+    isBanned: boolean;
+    systemRole: SystemRole;
+    permissions?: Record<string, unknown>;
+    province?: string;
+    city?: string;
+    businessCategoryIds?: string[] | null;
+    lastLoginAt?: Date;
+    lastLoginIp?: string;
+    deletedAt?: Date;
+    refreshTokens: RefreshToken[];
+}

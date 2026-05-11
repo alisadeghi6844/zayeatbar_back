@@ -31,6 +31,7 @@ export class CategoryService {
       name: dto.name,
       imageFileId: dto.imageFileId ?? null,
       isActive: dto.isActive ?? true,
+      showOnHomePage: dto.showOnHomePage ?? false,
       parentId: dto.parentId ?? null,
     });
 
@@ -38,19 +39,82 @@ export class CategoryService {
     return this.findOne(saved.id);
   }
 
-  async findAllPublic(): Promise<Category[]> {
+  async findAllPublic(options?: { showOnHomePage?: boolean }): Promise<Category[]> {
+    // Build full tree in-memory so depth is unlimited (relations depth is fixed).
     const rows = await this.categoryRepository.find({
-      where: { isActive: true, parentId: IsNull() },
-      relations: [
-        'imageFile',
-        'children',
-        'children.imageFile',
-        'children.children',
-        'children.children.imageFile',
-      ],
+      where: { isActive: true },
+      relations: ['imageFile'],
       order: { name: 'ASC' },
     });
-    return rows.map((row) => this.withImagePath(row));
+
+    const byId = new Map<string, Category>();
+    for (const row of rows) {
+      const imagePath = row.imageFile?.publicPath?.trim()
+        ? row.imageFile.publicPath.trim()
+        : null;
+      const mapped = {
+        ...row,
+        imagePath,
+        parentName: null,
+        parent: undefined,
+        children: [],
+      } as Category;
+
+      delete (mapped as Category & { imageFile?: unknown }).imageFile;
+      delete (mapped as Category & { imageFileId?: unknown }).imageFileId;
+      byId.set(mapped.id, mapped);
+    }
+
+    const roots: Category[] = [];
+    for (const node of byId.values()) {
+      if (!node.parentId) {
+        roots.push(node);
+        continue;
+      }
+      const parent = byId.get(node.parentId);
+      if (!parent) {
+        // Orphaned node (parent missing / inactive) — treat as root.
+        node.parentId = null;
+        roots.push(node);
+        continue;
+      }
+      node.parentName = parent.name;
+      parent.children.push(node);
+    }
+
+    const sortTree = (nodes: Category[]) => {
+      nodes.sort((a, b) => a.name.localeCompare(b.name, 'fa'));
+      for (const n of nodes) {
+        if (Array.isArray(n.children) && n.children.length > 0) {
+          sortTree(n.children);
+        }
+      }
+    };
+    sortTree(roots);
+
+    if (options?.showOnHomePage === true) {
+      const filterNode = (node: Category): Category | null => {
+        const filteredChildren = Array.isArray(node.children)
+          ? node.children
+              .map((child) => filterNode(child))
+              .filter((child): child is Category => child !== null)
+          : [];
+
+        const matches = node.showOnHomePage === true || filteredChildren.length > 0;
+        if (!matches) return null;
+
+        return {
+          ...node,
+          children: filteredChildren,
+        };
+      };
+
+      return roots
+        .map((root) => filterNode(root))
+        .filter((root): root is Category => root !== null);
+    }
+
+    return roots;
   }
 
   async findAllAdmin(query: CategoryFilterQueryDto = {}): Promise<Category[]> {
@@ -75,7 +139,11 @@ export class CategoryService {
       relations: [
         'imageFile',
         'parent',
+        'parent.imageFile',
         'children',
+        'children.imageFile',
+        'children.children',
+        'children.children.imageFile',
         'attributes',
         'attributes.options',
       ],
@@ -124,15 +192,25 @@ export class CategoryService {
     await this.categoryRepository.remove(category);
   }
 
+  async setHomepageVisibility(id: string, showOnHomePage: boolean): Promise<Category> {
+    const category = await this.findOne(id);
+    category.showOnHomePage = showOnHomePage;
+    await this.categoryRepository.save(category);
+    return this.findOne(id);
+  }
+
   private withImagePath(category: Category, parentName?: string | null): Category {
     const resolvedParentName = category.parent?.name ?? parentName ?? null;
     const nextChildren = Array.isArray(category.children)
       ? category.children.map((child) => this.withImagePath(child, category.name))
       : [];
     const parent = category.parent ? this.withImagePath(category.parent) : undefined;
+    const imagePath = category.imageFile?.publicPath?.trim()
+      ? category.imageFile.publicPath.trim()
+      : null;
     const mapped = {
       ...category,
-      imagePath: category.imageFile?.publicPath ?? undefined,
+      imagePath,
       parentName: resolvedParentName,
       parent,
       children: nextChildren,
@@ -180,5 +258,103 @@ export class CategoryService {
     return categories
       .map((category) => filterNode(category))
       .filter((category): category is Category => category !== null);
+  }
+
+  async getAllDescendantIds(categoryId: string): Promise<string[]> {
+    const descendants: string[] = [];
+    const queue: string[] = [categoryId];
+
+    while (queue.length > 0) {
+      const currentId = queue.shift()!;
+      const children = await this.categoryRepository.find({
+        where: { parentId: currentId },
+        select: ['id'],
+      });
+      for (const child of children) {
+        descendants.push(child.id);
+        queue.push(child.id);
+      }
+    }
+
+    return descendants;
+  }
+
+  async expandParentIdsToDescendants(parentIds: string[]): Promise<string[]> {
+    const allIds = new Set<string>();
+
+    for (const parentId of parentIds) {
+      allIds.add(parentId);
+      const descendants = await this.getAllDescendantIds(parentId);
+      for (const descId of descendants) {
+        allIds.add(descId);
+      }
+    }
+
+    return Array.from(allIds);
+  }
+
+  /**
+   * همان دسته، تمام والدها تا ریشه، و تمام زیردسته‌ها (کل زیردرخت).
+   * برای آگهی‌های مرتبط در همان شاخهٔ درخت دسته‌بندی.
+   */
+  async getSelfAncestorsAndDescendantsIds(categoryId: string): Promise<string[]> {
+    const cid = categoryId?.trim();
+    if (!cid) return [];
+
+    const rows = await this.categoryRepository.find({
+      select: ['id', 'parentId'],
+    });
+
+    const parentById = new Map<string, string | null>();
+    const childrenByParent = new Map<string, string[]>();
+    for (const row of rows) {
+      parentById.set(row.id, row.parentId ?? null);
+      const p = row.parentId ?? null;
+      if (p) {
+        if (!childrenByParent.has(p)) childrenByParent.set(p, []);
+        childrenByParent.get(p)!.push(row.id);
+      }
+    }
+
+    if (!parentById.has(cid)) {
+      return [cid];
+    }
+
+    const ids = new Set<string>();
+    ids.add(cid);
+
+    let walker: string | null = parentById.get(cid) ?? null;
+    while (walker) {
+      ids.add(walker);
+      walker = parentById.get(walker) ?? null;
+    }
+
+    const stack = [cid];
+    while (stack.length) {
+      const id = stack.pop()!;
+      for (const childId of childrenByParent.get(id) ?? []) {
+        if (!ids.has(childId)) {
+          ids.add(childId);
+          stack.push(childId);
+        }
+      }
+    }
+
+    return Array.from(ids);
+  }
+
+  async areValidParentCategories(categoryIds: string[]): Promise<boolean> {
+    if (categoryIds.length === 0) return true;
+
+    const categories = await this.categoryRepository.find({
+      where: { id: require('typeorm').In(categoryIds) },
+      select: ['id', 'parentId'],
+    });
+
+    if (categories.length !== categoryIds.length) {
+      return false;
+    }
+
+    return categories.every((cat) => cat.parentId === null);
   }
 }

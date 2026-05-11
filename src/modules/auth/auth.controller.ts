@@ -3,6 +3,7 @@ import {
   Post,
   Body,
   Get,
+  Query,
   UseGuards,
   Req,
   UnauthorizedException,
@@ -12,34 +13,29 @@ import {
 import {
   ApiBearerAuth,
   ApiBadRequestResponse,
-  ApiExtraModels,
   ApiOperation,
   ApiOkResponse,
   ApiTooManyRequestsResponse,
   ApiUnauthorizedResponse,
-  getSchemaPath,
 } from '@nestjs/swagger';
 import type { Request } from 'express';
 import { AuthService } from './auth.service';
 import {
   LoginDto,
-  RegisterDto,
   RefreshTokenDto,
   SendOtpDto,
   SendOtpSuccessDto,
   VerifyOtpDto,
-  VerifyOtpExistingUserResponseDto,
-  VerifyOtpNewUserResponseDto,
-  CompleteProfileDto,
-  CompleteProfileResponseDto,
+  VerifyOtpResponseDto,
   RefreshAccessResponseDto,
   AuthMeResponseDto,
+  LoginLogsQueryDto,
+  LoginLogsResponseDto,
 } from './dto';
 import { AuthGuard } from '../../common/guards/auth.guard';
 import { SkipStandardResponse } from '../../common';
-import { TempTokenAuthGuard } from './guards/temp-token-auth.guard';
+import { getClientIp, getClientUserAgent } from '../../common/utils/client-ip.util';
 
-@ApiExtraModels(VerifyOtpExistingUserResponseDto, VerifyOtpNewUserResponseDto)
 @Controller('auth')
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
@@ -50,7 +46,7 @@ export class AuthController {
   @ApiOperation({ summary: 'Send login/register OTP via SMS' })
   @ApiOkResponse({ type: SendOtpSuccessDto })
   @ApiTooManyRequestsResponse({
-    description: 'OTP was requested for this phone less than 60 seconds ago',
+    description: 'Too many OTP requests for this phone (max 10 requests in 5 minutes)',
   })
   async sendOtp(@Body() sendOtpDto: SendOtpDto): Promise<SendOtpSuccessDto> {
     return this.authService.sendOtp(sendOtpDto);
@@ -59,54 +55,27 @@ export class AuthController {
   @Post('verify-otp')
   @HttpCode(HttpStatus.OK)
   @SkipStandardResponse()
-  @ApiOperation({ summary: 'Verify SMS OTP; issue tokens or temp registration JWT' })
-  @ApiOkResponse({
-    schema: {
-      oneOf: [
-        { $ref: getSchemaPath(VerifyOtpExistingUserResponseDto) },
-        { $ref: getSchemaPath(VerifyOtpNewUserResponseDto) },
-      ],
-    },
-  })
+  @ApiOperation({ summary: 'Verify SMS OTP; login existing user or auto-create user and login' })
+  @ApiOkResponse({ type: VerifyOtpResponseDto })
   @ApiBadRequestResponse({
     description: 'Invalid phone, invalid or expired OTP',
   })
   @ApiTooManyRequestsResponse({
     description: 'Too many failed verification attempts for this OTP',
   })
-  async verifyOtp(@Body() verifyOtpDto: VerifyOtpDto) {
-    return this.authService.verifyOtp(verifyOtpDto);
-  }
-
-  @Post('complete-profile')
-  @HttpCode(HttpStatus.OK)
-  @SkipStandardResponse()
-  @UseGuards(TempTokenAuthGuard)
-  @ApiBearerAuth()
-  @ApiOperation({
-    summary: 'Complete registration after OTP (requires tempToken from verify-otp)',
-  })
-  @ApiOkResponse({ type: CompleteProfileResponseDto })
-  @ApiUnauthorizedResponse({ description: 'Missing, invalid, or expired tempToken' })
-  async completeProfile(
-    @Req() req: Request,
-    @Body() dto: CompleteProfileDto,
-  ): Promise<CompleteProfileResponseDto> {
-    const reg = req.tempRegistration;
-    if (!reg?.phone) {
-      throw new UnauthorizedException();
-    }
-    return this.authService.completeProfile(dto, reg.phone);
-  }
-
-  @Post('register')
-  async register(@Body() registerDto: RegisterDto) {
-    return this.authService.register(registerDto);
+  async verifyOtp(@Body() verifyOtpDto: VerifyOtpDto, @Req() req: Request) {
+    return this.authService.verifyOtp(verifyOtpDto, {
+      ip: getClientIp(req),
+      userAgent: getClientUserAgent(req),
+    });
   }
 
   @Post('login')
-  async login(@Body() loginDto: LoginDto) {
-    return this.authService.login(loginDto);
+  async login(@Body() loginDto: LoginDto, @Req() req: Request) {
+    return this.authService.login(loginDto, {
+      ip: getClientIp(req),
+      userAgent: getClientUserAgent(req),
+    });
   }
 
   @Post('refresh')
@@ -155,5 +124,24 @@ export class AuthController {
       throw new UnauthorizedException();
     }
     return this.authService.getProfile(user);
+  }
+
+  @Get('login-logs')
+  @HttpCode(HttpStatus.OK)
+  @SkipStandardResponse()
+  @UseGuards(AuthGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Current user login history (latest first)' })
+  @ApiOkResponse({ type: LoginLogsResponseDto })
+  @ApiUnauthorizedResponse()
+  async getLoginLogs(
+    @Req() req: Request,
+    @Query() query: LoginLogsQueryDto,
+  ): Promise<LoginLogsResponseDto> {
+    const user = req.user;
+    if (!user?.id) {
+      throw new UnauthorizedException();
+    }
+    return this.authService.getUserLoginLogs(user.id, query);
   }
 }

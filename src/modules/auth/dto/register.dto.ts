@@ -20,17 +20,15 @@ export class RegisterDto {
   @MinLength(6)
   password: string;
 
-  @ApiPropertyOptional({ example: 'علی' })
-  @IsOptional()
+  @ApiProperty({ example: 'علی' })
   @IsString()
   @Length(1, 100)
-  firstName?: string;
+  firstName: string;
 
-  @ApiPropertyOptional({ example: 'محمدی' })
-  @IsOptional()
+  @ApiProperty({ example: 'محمدی' })
   @IsString()
   @Length(1, 100)
-  lastName?: string;
+  lastName: string;
 
   @ApiPropertyOptional({ enum: UserType, default: UserType.INDIVIDUAL })
   @IsOptional()

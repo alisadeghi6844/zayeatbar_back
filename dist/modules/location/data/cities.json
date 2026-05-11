@@ -1,0 +1,3138 @@
+[
+    {
+        "province_id": "24",
+        "city_code": "01",
+        "name": "اردبيل",
+        "slug": "اردبيل",
+        "county_id": 0
+    },
+    {
+        "province_id": "24",
+        "city_code": "11",
+        "name": "اصلاندوز",
+        "slug": "اصلاندوز",
+        "county_id": 0
+    },
+    {
+        "province_id": "24",
+        "city_code": "02",
+        "name": "بيله سوار",
+        "slug": "بيله-سوار",
+        "county_id": 0
+    },
+    {
+        "province_id": "24",
+        "city_code": "06",
+        "name": "پارس آباد",
+        "slug": "پارس-آباد",
+        "county_id": 0
+    },
+    {
+        "province_id": "24",
+        "city_code": "03",
+        "name": "خلخال",
+        "slug": "خلخال",
+        "county_id": 0
+    },
+    {
+        "province_id": "24",
+        "city_code": "10",
+        "name": "سرعين",
+        "slug": "سرعين",
+        "county_id": 0
+    },
+    {
+        "province_id": "24",
+        "city_code": "07",
+        "name": "كوثر",
+        "slug": "كوثر",
+        "county_id": 0
+    },
+    {
+        "province_id": "24",
+        "city_code": "05",
+        "name": "گرمی",
+        "slug": "گرمی",
+        "county_id": 0
+    },
+    {
+        "province_id": "24",
+        "city_code": "04",
+        "name": "مشگين شهر",
+        "slug": "مشگين-شهر",
+        "county_id": 0
+    },
+    {
+        "province_id": "24",
+        "city_code": "08",
+        "name": "نمين",
+        "slug": "نمين",
+        "county_id": 0
+    },
+    {
+        "province_id": "24",
+        "city_code": "09",
+        "name": "نير",
+        "slug": "نير",
+        "county_id": 0
+    },
+    {
+        "province_id": "10",
+        "city_code": "01",
+        "name": "اردستان",
+        "slug": "اردستان",
+        "county_id": 0
+    },
+    {
+        "province_id": "10",
+        "city_code": "02",
+        "name": "اصفهان",
+        "slug": "اصفهان",
+        "county_id": 0
+    },
+    {
+        "province_id": "10",
+        "city_code": "18",
+        "name": "آران وبيدگل",
+        "slug": "آران-وبيدگل",
+        "county_id": 0
+    },
+    {
+        "province_id": "10",
+        "city_code": "22",
+        "name": "برخوار",
+        "slug": "برخوار",
+        "county_id": 0
+    },
+    {
+        "province_id": "10",
+        "city_code": "24",
+        "name": "بو يين و مياندشت",
+        "slug": "بو-يين-و-مياندشت",
+        "county_id": 0
+    },
+    {
+        "province_id": "10",
+        "city_code": "19",
+        "name": "تيران وکرون",
+        "slug": "تيران-وکرون",
+        "county_id": 0
+    },
+    {
+        "province_id": "10",
+        "city_code": "20",
+        "name": "چادگان",
+        "slug": "چادگان",
+        "county_id": 0
+    },
+    {
+        "province_id": "10",
+        "city_code": "03",
+        "name": "خميني شهر",
+        "slug": "خميني-شهر",
+        "county_id": 0
+    },
+    {
+        "province_id": "10",
+        "city_code": "04",
+        "name": "خوانسار",
+        "slug": "خوانسار",
+        "county_id": 0
+    },
+    {
+        "province_id": "10",
+        "city_code": "23",
+        "name": "خور و بيابانک",
+        "slug": "خور-و-بيابانک",
+        "county_id": 0
+    },
+    {
+        "province_id": "10",
+        "city_code": "21",
+        "name": "دهاقان",
+        "slug": "دهاقان",
+        "county_id": 0
+    },
+    {
+        "province_id": "10",
+        "city_code": "05",
+        "name": "سميرم",
+        "slug": "سميرم",
+        "county_id": 0
+    },
+    {
+        "province_id": "10",
+        "city_code": "16",
+        "name": "شاهين شهروميمه",
+        "slug": "شاهين-شهروميمه",
+        "county_id": 0
+    },
+    {
+        "province_id": "10",
+        "city_code": "09",
+        "name": "شهرضا",
+        "slug": "شهرضا",
+        "county_id": 0
+    },
+    {
+        "province_id": "10",
+        "city_code": "06",
+        "name": "فريدن",
+        "slug": "فريدن",
+        "county_id": 0
+    },
+    {
+        "province_id": "10",
+        "city_code": "07",
+        "name": "فريدونشهر",
+        "slug": "فريدونشهر",
+        "county_id": 0
+    },
+    {
+        "province_id": "10",
+        "city_code": "08",
+        "name": "فلاورجان",
+        "slug": "فلاورجان",
+        "county_id": 0
+    },
+    {
+        "province_id": "10",
+        "city_code": "10",
+        "name": "کاشان",
+        "slug": "کاشان",
+        "county_id": 0
+    },
+    {
+        "province_id": "10",
+        "city_code": "11",
+        "name": "گلپايگان",
+        "slug": "گلپايگان",
+        "county_id": 0
+    },
+    {
+        "province_id": "10",
+        "city_code": "12",
+        "name": "لنجان",
+        "slug": "لنجان",
+        "county_id": 0
+    },
+    {
+        "province_id": "10",
+        "city_code": "17",
+        "name": "مبارکه",
+        "slug": "مبارکه",
+        "county_id": 0
+    },
+    {
+        "province_id": "10",
+        "city_code": "13",
+        "name": "نايين",
+        "slug": "نايين",
+        "county_id": 0
+    },
+    {
+        "province_id": "10",
+        "city_code": "14",
+        "name": "نجف آباد",
+        "slug": "نجف-آباد",
+        "county_id": 0
+    },
+    {
+        "province_id": "10",
+        "city_code": "15",
+        "name": "نطنز",
+        "slug": "نطنز",
+        "county_id": 0
+    },
+    {
+        "province_id": "30",
+        "city_code": "05",
+        "name": "اشتهارد",
+        "slug": "اشتهارد",
+        "county_id": 0
+    },
+    {
+        "province_id": "30",
+        "city_code": "02",
+        "name": "ساوجبلاغ",
+        "slug": "ساوجبلاغ",
+        "county_id": 0
+    },
+    {
+        "province_id": "30",
+        "city_code": "04",
+        "name": "طالقان",
+        "slug": "طالقان",
+        "county_id": 0
+    },
+    {
+        "province_id": "30",
+        "city_code": "06",
+        "name": "فرديس",
+        "slug": "فرديس",
+        "county_id": 0
+    },
+    {
+        "province_id": "30",
+        "city_code": "01",
+        "name": "کرج",
+        "slug": "کرج",
+        "county_id": 0
+    },
+    {
+        "province_id": "30",
+        "city_code": "03",
+        "name": "نظرآباد",
+        "slug": "نظرآباد",
+        "county_id": 0
+    },
+    {
+        "province_id": "16",
+        "city_code": "01",
+        "name": "ايلام",
+        "slug": "ايلام",
+        "county_id": 0
+    },
+    {
+        "province_id": "16",
+        "city_code": "07",
+        "name": "ايوان",
+        "slug": "ايوان",
+        "county_id": 0
+    },
+    {
+        "province_id": "16",
+        "city_code": "06",
+        "name": "آبدانان",
+        "slug": "آبدانان",
+        "county_id": 0
+    },
+    {
+        "province_id": "16",
+        "city_code": "10",
+        "name": "بدره",
+        "slug": "بدره",
+        "county_id": 0
+    },
+    {
+        "province_id": "16",
+        "city_code": "04",
+        "name": "چرداول",
+        "slug": "چرداول",
+        "county_id": 0
+    },
+    {
+        "province_id": "16",
+        "city_code": "02",
+        "name": "دره شهر",
+        "slug": "دره-شهر",
+        "county_id": 0
+    },
+    {
+        "province_id": "16",
+        "city_code": "03",
+        "name": "دهلران",
+        "slug": "دهلران",
+        "county_id": 0
+    },
+    {
+        "province_id": "16",
+        "city_code": "09",
+        "name": "سيروان",
+        "slug": "سيروان",
+        "county_id": 0
+    },
+    {
+        "province_id": "16",
+        "city_code": "08",
+        "name": "ملكشاهی",
+        "slug": "ملكشاهی",
+        "county_id": 0
+    },
+    {
+        "province_id": "16",
+        "city_code": "05",
+        "name": "مهران",
+        "slug": "مهران",
+        "county_id": 0
+    },
+    {
+        "province_id": "16",
+        "city_code": "11",
+        "name": "هلیلان",
+        "slug": "هلیلان",
+        "county_id": 0
+    },
+    {
+        "province_id": "03",
+        "city_code": "22",
+        "name": "اسکو",
+        "slug": "اسکو",
+        "county_id": 0
+    },
+    {
+        "province_id": "03",
+        "city_code": "02",
+        "name": "اهر",
+        "slug": "اهر",
+        "county_id": 0
+    },
+    {
+        "province_id": "03",
+        "city_code": "21",
+        "name": "آذرشهر",
+        "slug": "آذرشهر",
+        "county_id": 0
+    },
+    {
+        "province_id": "03",
+        "city_code": "13",
+        "name": "بستان آباد",
+        "slug": "بستان-آباد",
+        "county_id": 0
+    },
+    {
+        "province_id": "03",
+        "city_code": "12",
+        "name": "بناب",
+        "slug": "بناب",
+        "county_id": 0
+    },
+    {
+        "province_id": "03",
+        "city_code": "03",
+        "name": "تبريز",
+        "slug": "تبريز",
+        "county_id": 0
+    },
+    {
+        "province_id": "03",
+        "city_code": "19",
+        "name": "جلفا",
+        "slug": "جلفا",
+        "county_id": 0
+    },
+    {
+        "province_id": "03",
+        "city_code": "23",
+        "name": "چاراويماق",
+        "slug": "چاراويماق",
+        "county_id": 0
+    },
+    {
+        "province_id": "03",
+        "city_code": "26",
+        "name": "خداآفرين",
+        "slug": "خداآفرين",
+        "county_id": 0
+    },
+    {
+        "province_id": "03",
+        "city_code": "05",
+        "name": "سراب",
+        "slug": "سراب",
+        "county_id": 0
+    },
+    {
+        "province_id": "03",
+        "city_code": "14",
+        "name": "شبستر",
+        "slug": "شبستر",
+        "county_id": 0
+    },
+    {
+        "province_id": "03",
+        "city_code": "25",
+        "name": "عجب شير",
+        "slug": "عجب-شير",
+        "county_id": 0
+    },
+    {
+        "province_id": "03",
+        "city_code": "15",
+        "name": "کليبر",
+        "slug": "کليبر",
+        "county_id": 0
+    },
+    {
+        "province_id": "03",
+        "city_code": "06",
+        "name": "مراغه",
+        "slug": "مراغه",
+        "county_id": 0
+    },
+    {
+        "province_id": "03",
+        "city_code": "07",
+        "name": "مرند",
+        "slug": "مرند",
+        "county_id": 0
+    },
+    {
+        "province_id": "03",
+        "city_code": "20",
+        "name": "ملکان",
+        "slug": "ملکان",
+        "county_id": 0
+    },
+    {
+        "province_id": "03",
+        "city_code": "10",
+        "name": "ميانه",
+        "slug": "ميانه",
+        "county_id": 0
+    },
+    {
+        "province_id": "03",
+        "city_code": "16",
+        "name": "هريس",
+        "slug": "هريس",
+        "county_id": 0
+    },
+    {
+        "province_id": "03",
+        "city_code": "11",
+        "name": "هشترود",
+        "slug": "هشترود",
+        "county_id": 0
+    },
+    {
+        "province_id": "03",
+        "city_code": "27",
+        "name": "هوراند",
+        "slug": "هوراند",
+        "county_id": 0
+    },
+    {
+        "province_id": "03",
+        "city_code": "24",
+        "name": "ورزقان",
+        "slug": "ورزقان",
+        "county_id": 0
+    },
+    {
+        "province_id": "04",
+        "city_code": "01",
+        "name": "اروميه",
+        "slug": "اروميه",
+        "county_id": 0
+    },
+    {
+        "province_id": "04",
+        "city_code": "13",
+        "name": "اشنويه",
+        "slug": "اشنويه",
+        "county_id": 0
+    },
+    {
+        "province_id": "04",
+        "city_code": "10",
+        "name": "بوكان",
+        "slug": "بوكان",
+        "county_id": 0
+    },
+    {
+        "province_id": "04",
+        "city_code": "15",
+        "name": "پلدشت",
+        "slug": "پلدشت",
+        "county_id": 0
+    },
+    {
+        "province_id": "04",
+        "city_code": "02",
+        "name": "پيرانشهر",
+        "slug": "پيرانشهر",
+        "county_id": 0
+    },
+    {
+        "province_id": "04",
+        "city_code": "12",
+        "name": "تكاب",
+        "slug": "تكاب",
+        "county_id": 0
+    },
+    {
+        "province_id": "04",
+        "city_code": "14",
+        "name": "چالدران",
+        "slug": "چالدران",
+        "county_id": 0
+    },
+    {
+        "province_id": "04",
+        "city_code": "16",
+        "name": "چايپاره",
+        "slug": "چايپاره",
+        "county_id": 0
+    },
+    {
+        "province_id": "04",
+        "city_code": "03",
+        "name": "خوی",
+        "slug": "خوی",
+        "county_id": 0
+    },
+    {
+        "province_id": "04",
+        "city_code": "04",
+        "name": "سردشت",
+        "slug": "سردشت",
+        "county_id": 0
+    },
+    {
+        "province_id": "04",
+        "city_code": "05",
+        "name": "سلماس",
+        "slug": "سلماس",
+        "county_id": 0
+    },
+    {
+        "province_id": "04",
+        "city_code": "11",
+        "name": "شاهين دژ",
+        "slug": "شاهين-دژ",
+        "county_id": 0
+    },
+    {
+        "province_id": "04",
+        "city_code": "17",
+        "name": "شوط",
+        "slug": "شوط",
+        "county_id": 0
+    },
+    {
+        "province_id": "04",
+        "city_code": "06",
+        "name": "ماكو",
+        "slug": "ماكو",
+        "county_id": 0
+    },
+    {
+        "province_id": "04",
+        "city_code": "07",
+        "name": "مهاباد",
+        "slug": "مهاباد",
+        "county_id": 0
+    },
+    {
+        "province_id": "04",
+        "city_code": "08",
+        "name": "مياندوآب",
+        "slug": "مياندوآب",
+        "county_id": 0
+    },
+    {
+        "province_id": "04",
+        "city_code": "09",
+        "name": "نقده",
+        "slug": "نقده",
+        "county_id": 0
+    },
+    {
+        "province_id": "18",
+        "city_code": "01",
+        "name": "بوشهر",
+        "slug": "بوشهر",
+        "county_id": 0
+    },
+    {
+        "province_id": "18",
+        "city_code": "02",
+        "name": "تنگستان",
+        "slug": "تنگستان",
+        "county_id": 0
+    },
+    {
+        "province_id": "18",
+        "city_code": "09",
+        "name": "جم",
+        "slug": "جم",
+        "county_id": 0
+    },
+    {
+        "province_id": "18",
+        "city_code": "03",
+        "name": "دشتستان",
+        "slug": "دشتستان",
+        "county_id": 0
+    },
+    {
+        "province_id": "18",
+        "city_code": "04",
+        "name": "دشتی",
+        "slug": "دشتی",
+        "county_id": 0
+    },
+    {
+        "province_id": "18",
+        "city_code": "05",
+        "name": "دير",
+        "slug": "دير",
+        "county_id": 0
+    },
+    {
+        "province_id": "18",
+        "city_code": "08",
+        "name": "ديلم",
+        "slug": "ديلم",
+        "county_id": 0
+    },
+    {
+        "province_id": "18",
+        "city_code": "10",
+        "name": "عسلويه",
+        "slug": "عسلويه",
+        "county_id": 0
+    },
+    {
+        "province_id": "18",
+        "city_code": "06",
+        "name": "كنگان",
+        "slug": "كنگان",
+        "county_id": 0
+    },
+    {
+        "province_id": "18",
+        "city_code": "07",
+        "name": "گناوه",
+        "slug": "گناوه",
+        "county_id": 0
+    },
+    {
+        "province_id": "23",
+        "city_code": "10",
+        "name": "اسلامشهر",
+        "slug": "اسلامشهر",
+        "county_id": 0
+    },
+    {
+        "province_id": "23",
+        "city_code": "19",
+        "name": "بهارستان",
+        "slug": "بهارستان",
+        "county_id": 0
+    },
+    {
+        "province_id": "23",
+        "city_code": "13",
+        "name": "پاكدشت",
+        "slug": "پاكدشت",
+        "county_id": 0
+    },
+    {
+        "province_id": "23",
+        "city_code": "20",
+        "name": "پرديس",
+        "slug": "پرديس",
+        "county_id": 0
+    },
+    {
+        "province_id": "23",
+        "city_code": "18",
+        "name": "پيشوا",
+        "slug": "پيشوا",
+        "county_id": 0
+    },
+    {
+        "province_id": "23",
+        "city_code": "01",
+        "name": "تهران",
+        "slug": "تهران",
+        "county_id": 0
+    },
+    {
+        "province_id": "23",
+        "city_code": "02",
+        "name": "دماوند",
+        "slug": "دماوند",
+        "county_id": 0
+    },
+    {
+        "province_id": "23",
+        "city_code": "12",
+        "name": "رباط کريم",
+        "slug": "رباط-کريم",
+        "county_id": 0
+    },
+    {
+        "province_id": "23",
+        "city_code": "03",
+        "name": "ری",
+        "slug": "ری",
+        "county_id": 0
+    },
+    {
+        "province_id": "23",
+        "city_code": "04",
+        "name": "شميرانات",
+        "slug": "شميرانات",
+        "county_id": 0
+    },
+    {
+        "province_id": "23",
+        "city_code": "09",
+        "name": "شهريار",
+        "slug": "شهريار",
+        "county_id": 0
+    },
+    {
+        "province_id": "23",
+        "city_code": "14",
+        "name": "فيروزكوه",
+        "slug": "فيروزكوه",
+        "county_id": 0
+    },
+    {
+        "province_id": "23",
+        "city_code": "16",
+        "name": "قدس",
+        "slug": "قدس",
+        "county_id": 0
+    },
+    {
+        "province_id": "23",
+        "city_code": "21",
+        "name": "قرچک",
+        "slug": "قرچک",
+        "county_id": 0
+    },
+    {
+        "province_id": "23",
+        "city_code": "17",
+        "name": "ملارد",
+        "slug": "ملارد",
+        "county_id": 0
+    },
+    {
+        "province_id": "23",
+        "city_code": "06",
+        "name": "ورامين",
+        "slug": "ورامين",
+        "county_id": 0
+    },
+    {
+        "province_id": "14",
+        "city_code": "05",
+        "name": "اردل",
+        "slug": "اردل",
+        "county_id": 0
+    },
+    {
+        "province_id": "14",
+        "city_code": "01",
+        "name": "بروجن",
+        "slug": "بروجن",
+        "county_id": 0
+    },
+    {
+        "province_id": "14",
+        "city_code": "09",
+        "name": "بن",
+        "slug": "بن",
+        "county_id": 0
+    },
+    {
+        "province_id": "14",
+        "city_code": "10",
+        "name": "خانميرزا",
+        "slug": "خانميرزا",
+        "county_id": 0
+    },
+    {
+        "province_id": "14",
+        "city_code": "08",
+        "name": "سامان",
+        "slug": "سامان",
+        "county_id": 0
+    },
+    {
+        "province_id": "14",
+        "city_code": "02",
+        "name": "شهرکرد",
+        "slug": "شهرکرد",
+        "county_id": 0
+    },
+    {
+        "province_id": "14",
+        "city_code": "03",
+        "name": "فارسان",
+        "slug": "فارسان",
+        "county_id": 0
+    },
+    {
+        "province_id": "14",
+        "city_code": "06",
+        "name": "کوهرنگ",
+        "slug": "کوهرنگ",
+        "county_id": 0
+    },
+    {
+        "province_id": "14",
+        "city_code": "07",
+        "name": "کيار",
+        "slug": "کيار",
+        "county_id": 0
+    },
+    {
+        "province_id": "14",
+        "city_code": "04",
+        "name": "لردگان",
+        "slug": "لردگان",
+        "county_id": 0
+    },
+    {
+        "province_id": "29",
+        "city_code": "08",
+        "name": "بشرويه",
+        "slug": "بشرويه",
+        "county_id": 0
+    },
+    {
+        "province_id": "29",
+        "city_code": "01",
+        "name": "بيرجند",
+        "slug": "بيرجند",
+        "county_id": 0
+    },
+    {
+        "province_id": "29",
+        "city_code": "10",
+        "name": "خوسف",
+        "slug": "خوسف",
+        "county_id": 0
+    },
+    {
+        "province_id": "29",
+        "city_code": "02",
+        "name": "درميان",
+        "slug": "درميان",
+        "county_id": 0
+    },
+    {
+        "province_id": "29",
+        "city_code": "09",
+        "name": "زيرکوه",
+        "slug": "زيرکوه",
+        "county_id": 0
+    },
+    {
+        "province_id": "29",
+        "city_code": "06",
+        "name": "سرايان",
+        "slug": "سرايان",
+        "county_id": 0
+    },
+    {
+        "province_id": "29",
+        "city_code": "03",
+        "name": "سربيشه",
+        "slug": "سربيشه",
+        "county_id": 0
+    },
+    {
+        "province_id": "29",
+        "city_code": "11",
+        "name": "طبس",
+        "slug": "طبس",
+        "county_id": 0
+    },
+    {
+        "province_id": "29",
+        "city_code": "07",
+        "name": "فردوس",
+        "slug": "فردوس",
+        "county_id": 0
+    },
+    {
+        "province_id": "29",
+        "city_code": "04",
+        "name": "قائنات",
+        "slug": "قائنات",
+        "county_id": 0
+    },
+    {
+        "province_id": "29",
+        "city_code": "05",
+        "name": "نهبندان",
+        "slug": "نهبندان",
+        "county_id": 0
+    },
+    {
+        "province_id": "09",
+        "city_code": "37",
+        "name": "باخرز",
+        "slug": "باخرز",
+        "county_id": 0
+    },
+    {
+        "province_id": "09",
+        "city_code": "31",
+        "name": "بجستان",
+        "slug": "بجستان",
+        "county_id": 0
+    },
+    {
+        "province_id": "09",
+        "city_code": "23",
+        "name": "بردسكن",
+        "slug": "بردسكن",
+        "county_id": 0
+    },
+    {
+        "province_id": "09",
+        "city_code": "32",
+        "name": "بينالود",
+        "slug": "بينالود",
+        "county_id": 0
+    },
+    {
+        "province_id": "09",
+        "city_code": "04",
+        "name": "تايباد",
+        "slug": "تايباد",
+        "county_id": 0
+    },
+    {
+        "province_id": "09",
+        "city_code": "06",
+        "name": "تربت جام",
+        "slug": "تربت-جام",
+        "county_id": 0
+    },
+    {
+        "province_id": "09",
+        "city_code": "05",
+        "name": "تربت حيدريه",
+        "slug": "تربت-حيدريه",
+        "county_id": 0
+    },
+    {
+        "province_id": "09",
+        "city_code": "34",
+        "name": "جغتای",
+        "slug": "جغتای",
+        "county_id": 0
+    },
+    {
+        "province_id": "09",
+        "city_code": "36",
+        "name": "جوين",
+        "slug": "جوين",
+        "county_id": 0
+    },
+    {
+        "province_id": "09",
+        "city_code": "18",
+        "name": "چناران",
+        "slug": "چناران",
+        "county_id": 0
+    },
+    {
+        "province_id": "09",
+        "city_code": "29",
+        "name": "خليل آباد",
+        "slug": "خليل-آباد",
+        "county_id": 0
+    },
+    {
+        "province_id": "09",
+        "city_code": "19",
+        "name": "خواف",
+        "slug": "خواف",
+        "county_id": 0
+    },
+    {
+        "province_id": "09",
+        "city_code": "38",
+        "name": "خوشاب",
+        "slug": "خوشاب",
+        "county_id": 0
+    },
+    {
+        "province_id": "09",
+        "city_code": "39",
+        "name": "داورزن",
+        "slug": "داورزن",
+        "county_id": 0
+    },
+    {
+        "province_id": "09",
+        "city_code": "07",
+        "name": "درگز",
+        "slug": "درگز",
+        "county_id": 0
+    },
+    {
+        "province_id": "09",
+        "city_code": "27",
+        "name": "رشتخوار",
+        "slug": "رشتخوار",
+        "county_id": 0
+    },
+    {
+        "province_id": "09",
+        "city_code": "35",
+        "name": "زاوه",
+        "slug": "زاوه",
+        "county_id": 0
+    },
+    {
+        "province_id": "09",
+        "city_code": "08",
+        "name": "سبزوار",
+        "slug": "سبزوار",
+        "county_id": 0
+    },
+    {
+        "province_id": "09",
+        "city_code": "20",
+        "name": "سرخس",
+        "slug": "سرخس",
+        "county_id": 0
+    },
+    {
+        "province_id": "09",
+        "city_code": "40",
+        "name": "صالح آباد",
+        "slug": "صالح-آباد",
+        "county_id": 0
+    },
+    {
+        "province_id": "09",
+        "city_code": "22",
+        "name": "فريمان",
+        "slug": "فريمان",
+        "county_id": 0
+    },
+    {
+        "province_id": "09",
+        "city_code": "33",
+        "name": "فيروزه",
+        "slug": "فيروزه",
+        "county_id": 0
+    },
+    {
+        "province_id": "09",
+        "city_code": "13",
+        "name": "قوچان",
+        "slug": "قوچان",
+        "county_id": 0
+    },
+    {
+        "province_id": "09",
+        "city_code": "14",
+        "name": "كاشمر",
+        "slug": "كاشمر",
+        "county_id": 0
+    },
+    {
+        "province_id": "09",
+        "city_code": "28",
+        "name": "كلات",
+        "slug": "كلات",
+        "county_id": 0
+    },
+    {
+        "province_id": "09",
+        "city_code": "41",
+        "name": "کوهسرخ",
+        "slug": "کوهسرخ",
+        "county_id": 0
+    },
+    {
+        "province_id": "09",
+        "city_code": "15",
+        "name": "گناباد",
+        "slug": "گناباد",
+        "county_id": 0
+    },
+    {
+        "province_id": "09",
+        "city_code": "16",
+        "name": "مشهد",
+        "slug": "مشهد",
+        "county_id": 0
+    },
+    {
+        "province_id": "09",
+        "city_code": "30",
+        "name": "مه ولات",
+        "slug": "مه-ولات",
+        "county_id": 0
+    },
+    {
+        "province_id": "09",
+        "city_code": "17",
+        "name": "نيشابور",
+        "slug": "نيشابور",
+        "county_id": 0
+    },
+    {
+        "province_id": "28",
+        "city_code": "01",
+        "name": "اسفراين",
+        "slug": "اسفراين",
+        "county_id": 0
+    },
+    {
+        "province_id": "28",
+        "city_code": "02",
+        "name": "بجنورد",
+        "slug": "بجنورد",
+        "county_id": 0
+    },
+    {
+        "province_id": "28",
+        "city_code": "03",
+        "name": "جاجرم",
+        "slug": "جاجرم",
+        "county_id": 0
+    },
+    {
+        "province_id": "28",
+        "city_code": "08",
+        "name": "راز و جرگلان",
+        "slug": "راز-و-جرگلان",
+        "county_id": 0
+    },
+    {
+        "province_id": "28",
+        "city_code": "04",
+        "name": "شيروان",
+        "slug": "شيروان",
+        "county_id": 0
+    },
+    {
+        "province_id": "28",
+        "city_code": "05",
+        "name": "فاروج",
+        "slug": "فاروج",
+        "county_id": 0
+    },
+    {
+        "province_id": "28",
+        "city_code": "07",
+        "name": "گرمه",
+        "slug": "گرمه",
+        "county_id": 0
+    },
+    {
+        "province_id": "28",
+        "city_code": "06",
+        "name": "مانه وسملقان",
+        "slug": "مانه-وسملقان",
+        "county_id": 0
+    },
+    {
+        "province_id": "06",
+        "city_code": "16",
+        "name": "اميديه",
+        "slug": "اميديه",
+        "county_id": 0
+    },
+    {
+        "province_id": "06",
+        "city_code": "21",
+        "name": "انديکا",
+        "slug": "انديکا",
+        "county_id": 0
+    },
+    {
+        "province_id": "06",
+        "city_code": "02",
+        "name": "انديمشک",
+        "slug": "انديمشک",
+        "county_id": 0
+    },
+    {
+        "province_id": "06",
+        "city_code": "03",
+        "name": "اهواز",
+        "slug": "اهواز",
+        "county_id": 0
+    },
+    {
+        "province_id": "06",
+        "city_code": "04",
+        "name": "ايذه",
+        "slug": "ايذه",
+        "county_id": 0
+    },
+    {
+        "province_id": "06",
+        "city_code": "01",
+        "name": "آبادان",
+        "slug": "آبادان",
+        "county_id": 0
+    },
+    {
+        "province_id": "06",
+        "city_code": "26",
+        "name": "آغاجاری",
+        "slug": "آغاجاری",
+        "county_id": 0
+    },
+    {
+        "province_id": "06",
+        "city_code": "15",
+        "name": "باغ ملک",
+        "slug": "باغ-ملک",
+        "county_id": 0
+    },
+    {
+        "province_id": "06",
+        "city_code": "24",
+        "name": "باوی",
+        "slug": "باوی",
+        "county_id": 0
+    },
+    {
+        "province_id": "06",
+        "city_code": "05",
+        "name": "بندرماهشهر",
+        "slug": "بندرماهشهر",
+        "county_id": 0
+    },
+    {
+        "province_id": "06",
+        "city_code": "06",
+        "name": "بهبهان",
+        "slug": "بهبهان",
+        "county_id": 0
+    },
+    {
+        "province_id": "06",
+        "city_code": "25",
+        "name": "حميديه",
+        "slug": "حميديه",
+        "county_id": 0
+    },
+    {
+        "province_id": "06",
+        "city_code": "07",
+        "name": "خرمشهر",
+        "slug": "خرمشهر",
+        "county_id": 0
+    },
+    {
+        "province_id": "06",
+        "city_code": "08",
+        "name": "دزفول",
+        "slug": "دزفول",
+        "county_id": 0
+    },
+    {
+        "province_id": "06",
+        "city_code": "09",
+        "name": "دشت آزادگان",
+        "slug": "دشت-آزادگان",
+        "county_id": 0
+    },
+    {
+        "province_id": "06",
+        "city_code": "19",
+        "name": "رامشير",
+        "slug": "رامشير",
+        "county_id": 0
+    },
+    {
+        "province_id": "06",
+        "city_code": "10",
+        "name": "رامهرمز",
+        "slug": "رامهرمز",
+        "county_id": 0
+    },
+    {
+        "province_id": "06",
+        "city_code": "11",
+        "name": "شادگان",
+        "slug": "شادگان",
+        "county_id": 0
+    },
+    {
+        "province_id": "06",
+        "city_code": "14",
+        "name": "شوش",
+        "slug": "شوش",
+        "county_id": 0
+    },
+    {
+        "province_id": "06",
+        "city_code": "12",
+        "name": "شوشتر",
+        "slug": "شوشتر",
+        "county_id": 0
+    },
+    {
+        "province_id": "06",
+        "city_code": "27",
+        "name": "کارون",
+        "slug": "کارون",
+        "county_id": 0
+    },
+    {
+        "province_id": "06",
+        "city_code": "20",
+        "name": "گتوند",
+        "slug": "گتوند",
+        "county_id": 0
+    },
+    {
+        "province_id": "06",
+        "city_code": "17",
+        "name": "لالی",
+        "slug": "لالی",
+        "county_id": 0
+    },
+    {
+        "province_id": "06",
+        "city_code": "13",
+        "name": "مسجدسليمان",
+        "slug": "مسجدسليمان",
+        "county_id": 0
+    },
+    {
+        "province_id": "06",
+        "city_code": "22",
+        "name": "هفتکل",
+        "slug": "هفتکل",
+        "county_id": 0
+    },
+    {
+        "province_id": "06",
+        "city_code": "18",
+        "name": "هنديجان",
+        "slug": "هنديجان",
+        "county_id": 0
+    },
+    {
+        "province_id": "06",
+        "city_code": "23",
+        "name": "هويزه",
+        "slug": "هويزه",
+        "county_id": 0
+    },
+    {
+        "province_id": "19",
+        "city_code": "01",
+        "name": "ابهر",
+        "slug": "ابهر",
+        "county_id": 0
+    },
+    {
+        "province_id": "19",
+        "city_code": "06",
+        "name": "ايجرود",
+        "slug": "ايجرود",
+        "county_id": 0
+    },
+    {
+        "province_id": "19",
+        "city_code": "03",
+        "name": "خدابنده",
+        "slug": "خدابنده",
+        "county_id": 0
+    },
+    {
+        "province_id": "19",
+        "city_code": "07",
+        "name": "خرمدره",
+        "slug": "خرمدره",
+        "county_id": 0
+    },
+    {
+        "province_id": "19",
+        "city_code": "04",
+        "name": "زنجان",
+        "slug": "زنجان",
+        "county_id": 0
+    },
+    {
+        "province_id": "19",
+        "city_code": "10",
+        "name": "سلطانيه",
+        "slug": "سلطانيه",
+        "county_id": 0
+    },
+    {
+        "province_id": "19",
+        "city_code": "08",
+        "name": "طارم",
+        "slug": "طارم",
+        "county_id": 0
+    },
+    {
+        "province_id": "19",
+        "city_code": "09",
+        "name": "ماهنشان",
+        "slug": "ماهنشان",
+        "county_id": 0
+    },
+    {
+        "province_id": "20",
+        "city_code": "06",
+        "name": "آرادان",
+        "slug": "آرادان",
+        "county_id": 0
+    },
+    {
+        "province_id": "20",
+        "city_code": "01",
+        "name": "دامغان",
+        "slug": "دامغان",
+        "county_id": 0
+    },
+    {
+        "province_id": "20",
+        "city_code": "08",
+        "name": "سرخه",
+        "slug": "سرخه",
+        "county_id": 0
+    },
+    {
+        "province_id": "20",
+        "city_code": "02",
+        "name": "سمنان",
+        "slug": "سمنان",
+        "county_id": 0
+    },
+    {
+        "province_id": "20",
+        "city_code": "03",
+        "name": "شاهرود",
+        "slug": "شاهرود",
+        "county_id": 0
+    },
+    {
+        "province_id": "20",
+        "city_code": "04",
+        "name": "گرمسار",
+        "slug": "گرمسار",
+        "county_id": 0
+    },
+    {
+        "province_id": "20",
+        "city_code": "05",
+        "name": "مهدئ شهر",
+        "slug": "مهدئ-شهر",
+        "county_id": 0
+    },
+    {
+        "province_id": "20",
+        "city_code": "07",
+        "name": "ميامی",
+        "slug": "ميامی",
+        "county_id": 0
+    },
+    {
+        "province_id": "11",
+        "city_code": "01",
+        "name": "ايرانشهر",
+        "slug": "ايرانشهر",
+        "county_id": 0
+    },
+    {
+        "province_id": "11",
+        "city_code": "20",
+        "name": "بمپور",
+        "slug": "بمپور",
+        "county_id": 0
+    },
+    {
+        "province_id": "11",
+        "city_code": "21",
+        "name": "تفتان",
+        "slug": "تفتان",
+        "county_id": 0
+    },
+    {
+        "province_id": "11",
+        "city_code": "02",
+        "name": "چاه بهار",
+        "slug": "چاه-بهار",
+        "county_id": 0
+    },
+    {
+        "province_id": "11",
+        "city_code": "03",
+        "name": "خاش",
+        "slug": "خاش",
+        "county_id": 0
+    },
+    {
+        "province_id": "11",
+        "city_code": "22",
+        "name": "دشتیاری",
+        "slug": "دشتیاری",
+        "county_id": 0
+    },
+    {
+        "province_id": "11",
+        "city_code": "12",
+        "name": "دلگان",
+        "slug": "دلگان",
+        "county_id": 0
+    },
+    {
+        "province_id": "11",
+        "city_code": "08",
+        "name": "راسک",
+        "slug": "راسک",
+        "county_id": 0
+    },
+    {
+        "province_id": "11",
+        "city_code": "04",
+        "name": "زابل",
+        "slug": "زابل",
+        "county_id": 0
+    },
+    {
+        "province_id": "11",
+        "city_code": "05",
+        "name": "زاهدان",
+        "slug": "زاهدان",
+        "county_id": 0
+    },
+    {
+        "province_id": "11",
+        "city_code": "10",
+        "name": "زهک",
+        "slug": "زهک",
+        "county_id": 0
+    },
+    {
+        "province_id": "11",
+        "city_code": "06",
+        "name": "سراوان",
+        "slug": "سراوان",
+        "county_id": 0
+    },
+    {
+        "province_id": "11",
+        "city_code": "23",
+        "name": "سرباز",
+        "slug": "سرباز",
+        "county_id": 0
+    },
+    {
+        "province_id": "11",
+        "city_code": "14",
+        "name": "سيب و سوران",
+        "slug": "سيب-و-سوران",
+        "county_id": 0
+    },
+    {
+        "province_id": "11",
+        "city_code": "19",
+        "name": "فنوج",
+        "slug": "فنوج",
+        "county_id": 0
+    },
+    {
+        "province_id": "11",
+        "city_code": "18",
+        "name": "قصرقند",
+        "slug": "قصرقند",
+        "county_id": 0
+    },
+    {
+        "province_id": "11",
+        "city_code": "09",
+        "name": "کنارک",
+        "slug": "کنارک",
+        "county_id": 0
+    },
+    {
+        "province_id": "11",
+        "city_code": "13",
+        "name": "مهرستان",
+        "slug": "مهرستان",
+        "county_id": 0
+    },
+    {
+        "province_id": "11",
+        "city_code": "17",
+        "name": "ميرجاوه",
+        "slug": "ميرجاوه",
+        "county_id": 0
+    },
+    {
+        "province_id": "11",
+        "city_code": "07",
+        "name": "نيک شهر",
+        "slug": "نيک-شهر",
+        "county_id": 0
+    },
+    {
+        "province_id": "11",
+        "city_code": "15",
+        "name": "نيمروز",
+        "slug": "نيمروز",
+        "county_id": 0
+    },
+    {
+        "province_id": "11",
+        "city_code": "16",
+        "name": "هامون",
+        "slug": "هامون",
+        "county_id": 0
+    },
+    {
+        "province_id": "11",
+        "city_code": "11",
+        "name": "هيرمند",
+        "slug": "هيرمند",
+        "county_id": 0
+    },
+    {
+        "province_id": "07",
+        "city_code": "17",
+        "name": "ارسنجان",
+        "slug": "ارسنجان",
+        "county_id": 0
+    },
+    {
+        "province_id": "07",
+        "city_code": "02",
+        "name": "استهبان",
+        "slug": "استهبان",
+        "county_id": 0
+    },
+    {
+        "province_id": "07",
+        "city_code": "03",
+        "name": "اقليد",
+        "slug": "اقليد",
+        "county_id": 0
+    },
+    {
+        "province_id": "07",
+        "city_code": "36",
+        "name": "اوز",
+        "slug": "اوز",
+        "county_id": 0
+    },
+    {
+        "province_id": "07",
+        "city_code": "01",
+        "name": "آباده",
+        "slug": "آباده",
+        "county_id": 0
+    },
+    {
+        "province_id": "07",
+        "city_code": "35",
+        "name": "بختگان",
+        "slug": "بختگان",
+        "county_id": 0
+    },
+    {
+        "province_id": "07",
+        "city_code": "16",
+        "name": "بوانات",
+        "slug": "بوانات",
+        "county_id": 0
+    },
+    {
+        "province_id": "07",
+        "city_code": "31",
+        "name": "بیضا",
+        "slug": "بیضا",
+        "county_id": 0
+    },
+    {
+        "province_id": "07",
+        "city_code": "23",
+        "name": "پاسارگاد",
+        "slug": "پاسارگاد",
+        "county_id": 0
+    },
+    {
+        "province_id": "07",
+        "city_code": "04",
+        "name": "جهرم",
+        "slug": "جهرم",
+        "county_id": 0
+    },
+    {
+        "province_id": "07",
+        "city_code": "29",
+        "name": "خرامه",
+        "slug": "خرامه",
+        "county_id": 0
+    },
+    {
+        "province_id": "07",
+        "city_code": "18",
+        "name": "خرم بيد",
+        "slug": "خرم-بيد",
+        "county_id": 0
+    },
+    {
+        "province_id": "07",
+        "city_code": "34",
+        "name": "خفر",
+        "slug": "خفر",
+        "county_id": 0
+    },
+    {
+        "province_id": "07",
+        "city_code": "24",
+        "name": "خنج",
+        "slug": "خنج",
+        "county_id": 0
+    },
+    {
+        "province_id": "07",
+        "city_code": "05",
+        "name": "داراب",
+        "slug": "داراب",
+        "county_id": 0
+    },
+    {
+        "province_id": "07",
+        "city_code": "26",
+        "name": "رستم",
+        "slug": "رستم",
+        "county_id": 0
+    },
+    {
+        "province_id": "07",
+        "city_code": "30",
+        "name": "زرقان",
+        "slug": "زرقان",
+        "county_id": 0
+    },
+    {
+        "province_id": "07",
+        "city_code": "19",
+        "name": "زرين دشت",
+        "slug": "زرين-دشت",
+        "county_id": 0
+    },
+    {
+        "province_id": "07",
+        "city_code": "06",
+        "name": "سپيدان",
+        "slug": "سپيدان",
+        "county_id": 0
+    },
+    {
+        "province_id": "07",
+        "city_code": "32",
+        "name": "سرچهان",
+        "slug": "سرچهان",
+        "county_id": 0
+    },
+    {
+        "province_id": "07",
+        "city_code": "25",
+        "name": "سروستان",
+        "slug": "سروستان",
+        "county_id": 0
+    },
+    {
+        "province_id": "07",
+        "city_code": "07",
+        "name": "شيراز",
+        "slug": "شيراز",
+        "county_id": 0
+    },
+    {
+        "province_id": "07",
+        "city_code": "22",
+        "name": "فراشبند",
+        "slug": "فراشبند",
+        "county_id": 0
+    },
+    {
+        "province_id": "07",
+        "city_code": "08",
+        "name": "فسا",
+        "slug": "فسا",
+        "county_id": 0
+    },
+    {
+        "province_id": "07",
+        "city_code": "09",
+        "name": "فيروزآباد",
+        "slug": "فيروزآباد",
+        "county_id": 0
+    },
+    {
+        "province_id": "07",
+        "city_code": "20",
+        "name": "قيروکارزين",
+        "slug": "قيروکارزين",
+        "county_id": 0
+    },
+    {
+        "province_id": "07",
+        "city_code": "10",
+        "name": "کازرون",
+        "slug": "کازرون",
+        "county_id": 0
+    },
+    {
+        "province_id": "07",
+        "city_code": "28",
+        "name": "کوار",
+        "slug": "کوار",
+        "county_id": 0
+    },
+    {
+        "province_id": "07",
+        "city_code": "33",
+        "name": "کوه چنار",
+        "slug": "کوه-چنار",
+        "county_id": 0
+    },
+    {
+        "province_id": "07",
+        "city_code": "27",
+        "name": "گراش",
+        "slug": "گراش",
+        "county_id": 0
+    },
+    {
+        "province_id": "07",
+        "city_code": "11",
+        "name": "لارستان",
+        "slug": "لارستان",
+        "county_id": 0
+    },
+    {
+        "province_id": "07",
+        "city_code": "15",
+        "name": "لامرد",
+        "slug": "لامرد",
+        "county_id": 0
+    },
+    {
+        "province_id": "07",
+        "city_code": "12",
+        "name": "مرودشت",
+        "slug": "مرودشت",
+        "county_id": 0
+    },
+    {
+        "province_id": "07",
+        "city_code": "13",
+        "name": "ممسنی",
+        "slug": "ممسنی",
+        "county_id": 0
+    },
+    {
+        "province_id": "07",
+        "city_code": "21",
+        "name": "مهر",
+        "slug": "مهر",
+        "county_id": 0
+    },
+    {
+        "province_id": "07",
+        "city_code": "14",
+        "name": "ني ريز",
+        "slug": "ني-ريز",
+        "county_id": 0
+    },
+    {
+        "province_id": "26",
+        "city_code": "05",
+        "name": "البرز",
+        "slug": "البرز",
+        "county_id": 0
+    },
+    {
+        "province_id": "26",
+        "city_code": "04",
+        "name": "آبيك",
+        "slug": "آبيك",
+        "county_id": 0
+    },
+    {
+        "province_id": "26",
+        "city_code": "06",
+        "name": "آوج",
+        "slug": "آوج",
+        "county_id": 0
+    },
+    {
+        "province_id": "26",
+        "city_code": "01",
+        "name": "بوئين زهرا",
+        "slug": "بوئين-زهرا",
+        "county_id": 0
+    },
+    {
+        "province_id": "26",
+        "city_code": "02",
+        "name": "تاكستان",
+        "slug": "تاكستان",
+        "county_id": 0
+    },
+    {
+        "province_id": "26",
+        "city_code": "03",
+        "name": "قزوين",
+        "slug": "قزوين",
+        "county_id": 0
+    },
+    {
+        "province_id": "25",
+        "city_code": "01",
+        "name": "قم",
+        "slug": "قم",
+        "county_id": 0
+    },
+    {
+        "province_id": "12",
+        "city_code": "01",
+        "name": "بانه",
+        "slug": "بانه",
+        "county_id": 0
+    },
+    {
+        "province_id": "12",
+        "city_code": "02",
+        "name": "بيجار",
+        "slug": "بيجار",
+        "county_id": 0
+    },
+    {
+        "province_id": "12",
+        "city_code": "10",
+        "name": "دهگلان",
+        "slug": "دهگلان",
+        "county_id": 0
+    },
+    {
+        "province_id": "12",
+        "city_code": "07",
+        "name": "ديواندره",
+        "slug": "ديواندره",
+        "county_id": 0
+    },
+    {
+        "province_id": "12",
+        "city_code": "09",
+        "name": "سروآباد",
+        "slug": "سروآباد",
+        "county_id": 0
+    },
+    {
+        "province_id": "12",
+        "city_code": "03",
+        "name": "سقز",
+        "slug": "سقز",
+        "county_id": 0
+    },
+    {
+        "province_id": "12",
+        "city_code": "04",
+        "name": "سنندج",
+        "slug": "سنندج",
+        "county_id": 0
+    },
+    {
+        "province_id": "12",
+        "city_code": "05",
+        "name": "قروه",
+        "slug": "قروه",
+        "county_id": 0
+    },
+    {
+        "province_id": "12",
+        "city_code": "08",
+        "name": "كامياران",
+        "slug": "كامياران",
+        "county_id": 0
+    },
+    {
+        "province_id": "12",
+        "city_code": "06",
+        "name": "مريوان",
+        "slug": "مريوان",
+        "county_id": 0
+    },
+    {
+        "province_id": "08",
+        "city_code": "23",
+        "name": "ارزوئيه",
+        "slug": "ارزوئيه",
+        "county_id": 0
+    },
+    {
+        "province_id": "08",
+        "city_code": "20",
+        "name": "انار",
+        "slug": "انار",
+        "county_id": 0
+    },
+    {
+        "province_id": "08",
+        "city_code": "01",
+        "name": "بافت",
+        "slug": "بافت",
+        "county_id": 0
+    },
+    {
+        "province_id": "08",
+        "city_code": "10",
+        "name": "بردسير",
+        "slug": "بردسير",
+        "county_id": 0
+    },
+    {
+        "province_id": "08",
+        "city_code": "02",
+        "name": "بم",
+        "slug": "بم",
+        "county_id": 0
+    },
+    {
+        "province_id": "08",
+        "city_code": "03",
+        "name": "جيرفت",
+        "slug": "جيرفت",
+        "county_id": 0
+    },
+    {
+        "province_id": "08",
+        "city_code": "18",
+        "name": "رابر",
+        "slug": "رابر",
+        "county_id": 0
+    },
+    {
+        "province_id": "08",
+        "city_code": "11",
+        "name": "راور",
+        "slug": "راور",
+        "county_id": 0
+    },
+    {
+        "province_id": "08",
+        "city_code": "04",
+        "name": "رفسنجان",
+        "slug": "رفسنجان",
+        "county_id": 0
+    },
+    {
+        "province_id": "08",
+        "city_code": "15",
+        "name": "رودبارجنوب",
+        "slug": "رودبارجنوب",
+        "county_id": 0
+    },
+    {
+        "province_id": "08",
+        "city_code": "17",
+        "name": "ريگان",
+        "slug": "ريگان",
+        "county_id": 0
+    },
+    {
+        "province_id": "08",
+        "city_code": "05",
+        "name": "زرند",
+        "slug": "زرند",
+        "county_id": 0
+    },
+    {
+        "province_id": "08",
+        "city_code": "06",
+        "name": "سيرجان",
+        "slug": "سيرجان",
+        "county_id": 0
+    },
+    {
+        "province_id": "08",
+        "city_code": "07",
+        "name": "شهربابك",
+        "slug": "شهربابك",
+        "county_id": 0
+    },
+    {
+        "province_id": "08",
+        "city_code": "12",
+        "name": "عنبرآباد",
+        "slug": "عنبرآباد",
+        "county_id": 0
+    },
+    {
+        "province_id": "08",
+        "city_code": "22",
+        "name": "فارياب",
+        "slug": "فارياب",
+        "county_id": 0
+    },
+    {
+        "province_id": "08",
+        "city_code": "19",
+        "name": "فهرج",
+        "slug": "فهرج",
+        "county_id": 0
+    },
+    {
+        "province_id": "08",
+        "city_code": "16",
+        "name": "قلعه گنج",
+        "slug": "قلعه-گنج",
+        "county_id": 0
+    },
+    {
+        "province_id": "08",
+        "city_code": "08",
+        "name": "كرمان",
+        "slug": "كرمان",
+        "county_id": 0
+    },
+    {
+        "province_id": "08",
+        "city_code": "09",
+        "name": "كهنوج",
+        "slug": "كهنوج",
+        "county_id": 0
+    },
+    {
+        "province_id": "08",
+        "city_code": "14",
+        "name": "كوهبنان",
+        "slug": "كوهبنان",
+        "county_id": 0
+    },
+    {
+        "province_id": "08",
+        "city_code": "13",
+        "name": "منوجان",
+        "slug": "منوجان",
+        "county_id": 0
+    },
+    {
+        "province_id": "08",
+        "city_code": "21",
+        "name": "نرماشير",
+        "slug": "نرماشير",
+        "county_id": 0
+    },
+    {
+        "province_id": "17",
+        "city_code": "07",
+        "name": "باشت",
+        "slug": "باشت",
+        "county_id": 0
+    },
+    {
+        "province_id": "17",
+        "city_code": "05",
+        "name": "بهمئی",
+        "slug": "بهمئی",
+        "county_id": 0
+    },
+    {
+        "province_id": "17",
+        "city_code": "01",
+        "name": "بويراحمد",
+        "slug": "بويراحمد",
+        "county_id": 0
+    },
+    {
+        "province_id": "17",
+        "city_code": "06",
+        "name": "چرام",
+        "slug": "چرام",
+        "county_id": 0
+    },
+    {
+        "province_id": "17",
+        "city_code": "04",
+        "name": "دنا",
+        "slug": "دنا",
+        "county_id": 0
+    },
+    {
+        "province_id": "17",
+        "city_code": "02",
+        "name": "كهگيلويه",
+        "slug": "كهگيلويه",
+        "county_id": 0
+    },
+    {
+        "province_id": "17",
+        "city_code": "03",
+        "name": "گچساران",
+        "slug": "گچساران",
+        "county_id": 0
+    },
+    {
+        "province_id": "17",
+        "city_code": "08",
+        "name": "لنده",
+        "slug": "لنده",
+        "county_id": 0
+    },
+    {
+        "province_id": "17",
+        "city_code": "09",
+        "name": "مارگون",
+        "slug": "مارگون",
+        "county_id": 0
+    },
+    {
+        "province_id": "05",
+        "city_code": "01",
+        "name": "اسلام آبادغرب",
+        "slug": "اسلام-آبادغرب",
+        "county_id": 0
+    },
+    {
+        "province_id": "05",
+        "city_code": "03",
+        "name": "پاوه",
+        "slug": "پاوه",
+        "county_id": 0
+    },
+    {
+        "province_id": "05",
+        "city_code": "12",
+        "name": "ثلاث باباجانی",
+        "slug": "ثلاث-باباجانی",
+        "county_id": 0
+    },
+    {
+        "province_id": "05",
+        "city_code": "09",
+        "name": "جوانرود",
+        "slug": "جوانرود",
+        "county_id": 0
+    },
+    {
+        "province_id": "05",
+        "city_code": "13",
+        "name": "دالاهو",
+        "slug": "دالاهو",
+        "county_id": 0
+    },
+    {
+        "province_id": "05",
+        "city_code": "14",
+        "name": "روانسر",
+        "slug": "روانسر",
+        "county_id": 0
+    },
+    {
+        "province_id": "05",
+        "city_code": "04",
+        "name": "سرپل ذهاب",
+        "slug": "سرپل-ذهاب",
+        "county_id": 0
+    },
+    {
+        "province_id": "05",
+        "city_code": "05",
+        "name": "سنقر",
+        "slug": "سنقر",
+        "county_id": 0
+    },
+    {
+        "province_id": "05",
+        "city_code": "10",
+        "name": "صحنه",
+        "slug": "صحنه",
+        "county_id": 0
+    },
+    {
+        "province_id": "05",
+        "city_code": "06",
+        "name": "قصرشيرين",
+        "slug": "قصرشيرين",
+        "county_id": 0
+    },
+    {
+        "province_id": "05",
+        "city_code": "02",
+        "name": "کرمانشاه",
+        "slug": "کرمانشاه",
+        "county_id": 0
+    },
+    {
+        "province_id": "05",
+        "city_code": "07",
+        "name": "کنگاور",
+        "slug": "کنگاور",
+        "county_id": 0
+    },
+    {
+        "province_id": "05",
+        "city_code": "08",
+        "name": "گيلانغرب",
+        "slug": "گيلانغرب",
+        "county_id": 0
+    },
+    {
+        "province_id": "05",
+        "city_code": "11",
+        "name": "هرسين",
+        "slug": "هرسين",
+        "county_id": 0
+    },
+    {
+        "province_id": "27",
+        "city_code": "10",
+        "name": "آزادشهر",
+        "slug": "آزادشهر",
+        "county_id": 0
+    },
+    {
+        "province_id": "27",
+        "city_code": "08",
+        "name": "آق قلا",
+        "slug": "آق-قلا",
+        "county_id": 0
+    },
+    {
+        "province_id": "27",
+        "city_code": "01",
+        "name": "بندرگز",
+        "slug": "بندرگز",
+        "county_id": 0
+    },
+    {
+        "province_id": "27",
+        "city_code": "02",
+        "name": "تركمن",
+        "slug": "تركمن",
+        "county_id": 0
+    },
+    {
+        "province_id": "27",
+        "city_code": "11",
+        "name": "راميان",
+        "slug": "راميان",
+        "county_id": 0
+    },
+    {
+        "province_id": "27",
+        "city_code": "03",
+        "name": "علي آباد کتول",
+        "slug": "علي-آباد-کتول",
+        "county_id": 0
+    },
+    {
+        "province_id": "27",
+        "city_code": "04",
+        "name": "كردكوی",
+        "slug": "كردكوی",
+        "county_id": 0
+    },
+    {
+        "province_id": "27",
+        "city_code": "09",
+        "name": "كلاله",
+        "slug": "كلاله",
+        "county_id": 0
+    },
+    {
+        "province_id": "27",
+        "city_code": "14",
+        "name": "گاليكش",
+        "slug": "گاليكش",
+        "county_id": 0
+    },
+    {
+        "province_id": "27",
+        "city_code": "05",
+        "name": "گرگان",
+        "slug": "گرگان",
+        "county_id": 0
+    },
+    {
+        "province_id": "27",
+        "city_code": "13",
+        "name": "گميشان",
+        "slug": "گميشان",
+        "county_id": 0
+    },
+    {
+        "province_id": "27",
+        "city_code": "06",
+        "name": "گنبدكاووس",
+        "slug": "گنبدكاووس",
+        "county_id": 0
+    },
+    {
+        "province_id": "27",
+        "city_code": "12",
+        "name": "مراوه تپه",
+        "slug": "مراوه-تپه",
+        "county_id": 0
+    },
+    {
+        "province_id": "27",
+        "city_code": "07",
+        "name": "مينودشت",
+        "slug": "مينودشت",
+        "county_id": 0
+    },
+    {
+        "province_id": "01",
+        "city_code": "13",
+        "name": "املش",
+        "slug": "املش",
+        "county_id": 0
+    },
+    {
+        "province_id": "01",
+        "city_code": "01",
+        "name": "آستارا",
+        "slug": "آستارا",
+        "county_id": 0
+    },
+    {
+        "province_id": "01",
+        "city_code": "02",
+        "name": "آستانه اشرفيه",
+        "slug": "آستانه-اشرفيه",
+        "county_id": 0
+    },
+    {
+        "province_id": "01",
+        "city_code": "03",
+        "name": "بندرانزلی",
+        "slug": "بندرانزلی",
+        "county_id": 0
+    },
+    {
+        "province_id": "01",
+        "city_code": "05",
+        "name": "رشت",
+        "slug": "رشت",
+        "county_id": 0
+    },
+    {
+        "province_id": "01",
+        "city_code": "14",
+        "name": "رضوانشهر",
+        "slug": "رضوانشهر",
+        "county_id": 0
+    },
+    {
+        "province_id": "01",
+        "city_code": "06",
+        "name": "رودبار",
+        "slug": "رودبار",
+        "county_id": 0
+    },
+    {
+        "province_id": "01",
+        "city_code": "07",
+        "name": "رودسر",
+        "slug": "رودسر",
+        "county_id": 0
+    },
+    {
+        "province_id": "01",
+        "city_code": "15",
+        "name": "سياهكل",
+        "slug": "سياهكل",
+        "county_id": 0
+    },
+    {
+        "province_id": "01",
+        "city_code": "12",
+        "name": "شفت",
+        "slug": "شفت",
+        "county_id": 0
+    },
+    {
+        "province_id": "01",
+        "city_code": "08",
+        "name": "صومعه سرا",
+        "slug": "صومعه-سرا",
+        "county_id": 0
+    },
+    {
+        "province_id": "01",
+        "city_code": "04",
+        "name": "طوالش",
+        "slug": "طوالش",
+        "county_id": 0
+    },
+    {
+        "province_id": "01",
+        "city_code": "09",
+        "name": "فومن",
+        "slug": "فومن",
+        "county_id": 0
+    },
+    {
+        "province_id": "01",
+        "city_code": "11",
+        "name": "لاهيجان",
+        "slug": "لاهيجان",
+        "county_id": 0
+    },
+    {
+        "province_id": "01",
+        "city_code": "10",
+        "name": "لنگرود",
+        "slug": "لنگرود",
+        "county_id": 0
+    },
+    {
+        "province_id": "01",
+        "city_code": "16",
+        "name": "ماسال",
+        "slug": "ماسال",
+        "county_id": 0
+    },
+    {
+        "province_id": "15",
+        "city_code": "07",
+        "name": "ازنا",
+        "slug": "ازنا",
+        "county_id": 0
+    },
+    {
+        "province_id": "15",
+        "city_code": "01",
+        "name": "اليگودرز",
+        "slug": "اليگودرز",
+        "county_id": 0
+    },
+    {
+        "province_id": "15",
+        "city_code": "02",
+        "name": "بروجرد",
+        "slug": "بروجرد",
+        "county_id": 0
+    },
+    {
+        "province_id": "15",
+        "city_code": "08",
+        "name": "پلدختر",
+        "slug": "پلدختر",
+        "county_id": 0
+    },
+    {
+        "province_id": "15",
+        "city_code": "10",
+        "name": "چگنی",
+        "slug": "چگنی",
+        "county_id": 0
+    },
+    {
+        "province_id": "15",
+        "city_code": "03",
+        "name": "خرم آباد",
+        "slug": "خرم-آباد",
+        "county_id": 0
+    },
+    {
+        "province_id": "15",
+        "city_code": "04",
+        "name": "دلفان",
+        "slug": "دلفان",
+        "county_id": 0
+    },
+    {
+        "province_id": "15",
+        "city_code": "05",
+        "name": "دورود",
+        "slug": "دورود",
+        "county_id": 0
+    },
+    {
+        "province_id": "15",
+        "city_code": "11",
+        "name": "رومشکان",
+        "slug": "رومشکان",
+        "county_id": 0
+    },
+    {
+        "province_id": "15",
+        "city_code": "09",
+        "name": "سلسله",
+        "slug": "سلسله",
+        "county_id": 0
+    },
+    {
+        "province_id": "15",
+        "city_code": "06",
+        "name": "کوهدشت",
+        "slug": "کوهدشت",
+        "county_id": 0
+    },
+    {
+        "province_id": "02",
+        "city_code": "01",
+        "name": "آمل",
+        "slug": "آمل",
+        "county_id": 0
+    },
+    {
+        "province_id": "02",
+        "city_code": "02",
+        "name": "بابل",
+        "slug": "بابل",
+        "county_id": 0
+    },
+    {
+        "province_id": "02",
+        "city_code": "16",
+        "name": "بابلسر",
+        "slug": "بابلسر",
+        "county_id": 0
+    },
+    {
+        "province_id": "02",
+        "city_code": "04",
+        "name": "بهشهر",
+        "slug": "بهشهر",
+        "county_id": 0
+    },
+    {
+        "province_id": "02",
+        "city_code": "05",
+        "name": "تنكابن",
+        "slug": "تنكابن",
+        "county_id": 0
+    },
+    {
+        "province_id": "02",
+        "city_code": "21",
+        "name": "جويبار",
+        "slug": "جويبار",
+        "county_id": 0
+    },
+    {
+        "province_id": "02",
+        "city_code": "20",
+        "name": "چالوس",
+        "slug": "چالوس",
+        "county_id": 0
+    },
+    {
+        "province_id": "02",
+        "city_code": "06",
+        "name": "رامسر",
+        "slug": "رامسر",
+        "county_id": 0
+    },
+    {
+        "province_id": "02",
+        "city_code": "07",
+        "name": "ساری",
+        "slug": "ساری",
+        "county_id": 0
+    },
+    {
+        "province_id": "02",
+        "city_code": "08",
+        "name": "سوادكوه",
+        "slug": "سوادكوه",
+        "county_id": 0
+    },
+    {
+        "province_id": "02",
+        "city_code": "27",
+        "name": "سوادکوه شمالی",
+        "slug": "سوادکوه-شمالی",
+        "county_id": 0
+    },
+    {
+        "province_id": "02",
+        "city_code": "26",
+        "name": "سيمرغ",
+        "slug": "سيمرغ",
+        "county_id": 0
+    },
+    {
+        "province_id": "02",
+        "city_code": "24",
+        "name": "عباس آباد",
+        "slug": "عباس-آباد",
+        "county_id": 0
+    },
+    {
+        "province_id": "02",
+        "city_code": "23",
+        "name": "فريدونكنار",
+        "slug": "فريدونكنار",
+        "county_id": 0
+    },
+    {
+        "province_id": "02",
+        "city_code": "10",
+        "name": "قائم شهر",
+        "slug": "قائم-شهر",
+        "county_id": 0
+    },
+    {
+        "province_id": "02",
+        "city_code": "28",
+        "name": "کلاردشت",
+        "slug": "کلاردشت",
+        "county_id": 0
+    },
+    {
+        "province_id": "02",
+        "city_code": "22",
+        "name": "گلوگاه",
+        "slug": "گلوگاه",
+        "county_id": 0
+    },
+    {
+        "province_id": "02",
+        "city_code": "18",
+        "name": "محمودآباد",
+        "slug": "محمودآباد",
+        "county_id": 0
+    },
+    {
+        "province_id": "02",
+        "city_code": "25",
+        "name": "مياندورود",
+        "slug": "مياندورود",
+        "county_id": 0
+    },
+    {
+        "province_id": "02",
+        "city_code": "19",
+        "name": "نكا",
+        "slug": "نكا",
+        "county_id": 0
+    },
+    {
+        "province_id": "02",
+        "city_code": "14",
+        "name": "نور",
+        "slug": "نور",
+        "county_id": 0
+    },
+    {
+        "province_id": "02",
+        "city_code": "15",
+        "name": "نوشهر",
+        "slug": "نوشهر",
+        "county_id": 0
+    },
+    {
+        "province_id": "00",
+        "city_code": "01",
+        "name": "اراک",
+        "slug": "اراک",
+        "county_id": 0
+    },
+    {
+        "province_id": "00",
+        "city_code": "02",
+        "name": "آشتيان",
+        "slug": "آشتيان",
+        "county_id": 0
+    },
+    {
+        "province_id": "00",
+        "city_code": "03",
+        "name": "تفرش",
+        "slug": "تفرش",
+        "county_id": 0
+    },
+    {
+        "province_id": "00",
+        "city_code": "04",
+        "name": "خمين",
+        "slug": "خمين",
+        "county_id": 0
+    },
+    {
+        "province_id": "00",
+        "city_code": "12",
+        "name": "خنداب",
+        "slug": "خنداب",
+        "county_id": 0
+    },
+    {
+        "province_id": "00",
+        "city_code": "05",
+        "name": "دليجان",
+        "slug": "دليجان",
+        "county_id": 0
+    },
+    {
+        "province_id": "00",
+        "city_code": "10",
+        "name": "زرنديه",
+        "slug": "زرنديه",
+        "county_id": 0
+    },
+    {
+        "province_id": "00",
+        "city_code": "06",
+        "name": "ساوه",
+        "slug": "ساوه",
+        "county_id": 0
+    },
+    {
+        "province_id": "00",
+        "city_code": "07",
+        "name": "شازند",
+        "slug": "شازند",
+        "county_id": 0
+    },
+    {
+        "province_id": "00",
+        "city_code": "13",
+        "name": "فراهان",
+        "slug": "فراهان",
+        "county_id": 0
+    },
+    {
+        "province_id": "00",
+        "city_code": "11",
+        "name": "کميجان",
+        "slug": "کميجان",
+        "county_id": 0
+    },
+    {
+        "province_id": "00",
+        "city_code": "09",
+        "name": "محلات",
+        "slug": "محلات",
+        "county_id": 0
+    },
+    {
+        "province_id": "22",
+        "city_code": "01",
+        "name": "ابوموسی",
+        "slug": "ابوموسی",
+        "county_id": 0
+    },
+    {
+        "province_id": "22",
+        "city_code": "09",
+        "name": "بستك",
+        "slug": "بستك",
+        "county_id": 0
+    },
+    {
+        "province_id": "22",
+        "city_code": "13",
+        "name": "بشاگرد",
+        "slug": "بشاگرد",
+        "county_id": 0
+    },
+    {
+        "province_id": "22",
+        "city_code": "02",
+        "name": "بندرعباس",
+        "slug": "بندرعباس",
+        "county_id": 0
+    },
+    {
+        "province_id": "22",
+        "city_code": "03",
+        "name": "بندرلنگه",
+        "slug": "بندرلنگه",
+        "county_id": 0
+    },
+    {
+        "province_id": "22",
+        "city_code": "11",
+        "name": "پارسيان",
+        "slug": "پارسيان",
+        "county_id": 0
+    },
+    {
+        "province_id": "22",
+        "city_code": "06",
+        "name": "جاسك",
+        "slug": "جاسك",
+        "county_id": 0
+    },
+    {
+        "province_id": "22",
+        "city_code": "08",
+        "name": "حاجي اباد",
+        "slug": "حاجي-اباد",
+        "county_id": 0
+    },
+    {
+        "province_id": "22",
+        "city_code": "10",
+        "name": "خمير",
+        "slug": "خمير",
+        "county_id": 0
+    },
+    {
+        "province_id": "22",
+        "city_code": "07",
+        "name": "رودان",
+        "slug": "رودان",
+        "county_id": 0
+    },
+    {
+        "province_id": "22",
+        "city_code": "12",
+        "name": "سيريك",
+        "slug": "سيريك",
+        "county_id": 0
+    },
+    {
+        "province_id": "22",
+        "city_code": "04",
+        "name": "قشم",
+        "slug": "قشم",
+        "county_id": 0
+    },
+    {
+        "province_id": "22",
+        "city_code": "05",
+        "name": "ميناب",
+        "slug": "ميناب",
+        "county_id": 0
+    },
+    {
+        "province_id": "13",
+        "city_code": "06",
+        "name": "اسدآباد",
+        "slug": "اسدآباد",
+        "county_id": 0
+    },
+    {
+        "province_id": "13",
+        "city_code": "07",
+        "name": "بهار",
+        "slug": "بهار",
+        "county_id": 0
+    },
+    {
+        "province_id": "13",
+        "city_code": "01",
+        "name": "تويسركان",
+        "slug": "تويسركان",
+        "county_id": 0
+    },
+    {
+        "province_id": "13",
+        "city_code": "10",
+        "name": "درگزین",
+        "slug": "درگزین",
+        "county_id": 0
+    },
+    {
+        "province_id": "13",
+        "city_code": "08",
+        "name": "رزن",
+        "slug": "رزن",
+        "county_id": 0
+    },
+    {
+        "province_id": "13",
+        "city_code": "09",
+        "name": "فامنين",
+        "slug": "فامنين",
+        "county_id": 0
+    },
+    {
+        "province_id": "13",
+        "city_code": "05",
+        "name": "كبودرآهنگ",
+        "slug": "كبودرآهنگ",
+        "county_id": 0
+    },
+    {
+        "province_id": "13",
+        "city_code": "02",
+        "name": "ملاير",
+        "slug": "ملاير",
+        "county_id": 0
+    },
+    {
+        "province_id": "13",
+        "city_code": "03",
+        "name": "نهاوند",
+        "slug": "نهاوند",
+        "county_id": 0
+    },
+    {
+        "province_id": "13",
+        "city_code": "04",
+        "name": "همدان",
+        "slug": "همدان",
+        "county_id": 0
+    },
+    {
+        "province_id": "21",
+        "city_code": "07",
+        "name": "ابركوه",
+        "slug": "ابركوه",
+        "county_id": 0
+    },
+    {
+        "province_id": "21",
+        "city_code": "01",
+        "name": "اردكان",
+        "slug": "اردكان",
+        "county_id": 0
+    },
+    {
+        "province_id": "21",
+        "city_code": "08",
+        "name": "اشکذر",
+        "slug": "اشکذر",
+        "county_id": 0
+    },
+    {
+        "province_id": "21",
+        "city_code": "02",
+        "name": "بافق",
+        "slug": "بافق",
+        "county_id": 0
+    },
+    {
+        "province_id": "21",
+        "city_code": "11",
+        "name": "بهاباد",
+        "slug": "بهاباد",
+        "county_id": 0
+    },
+    {
+        "province_id": "21",
+        "city_code": "03",
+        "name": "تفت",
+        "slug": "تفت",
+        "county_id": 0
+    },
+    {
+        "province_id": "21",
+        "city_code": "09",
+        "name": "خاتم",
+        "slug": "خاتم",
+        "county_id": 0
+    },
+    {
+        "province_id": "21",
+        "city_code": "04",
+        "name": "مهريز",
+        "slug": "مهريز",
+        "county_id": 0
+    },
+    {
+        "province_id": "21",
+        "city_code": "06",
+        "name": "ميبد",
+        "slug": "ميبد",
+        "county_id": 0
+    },
+    {
+        "province_id": "21",
+        "city_code": "05",
+        "name": "يزد",
+        "slug": "يزد",
+        "county_id": 0
+    }
+]

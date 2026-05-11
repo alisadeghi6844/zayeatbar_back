@@ -13,9 +13,25 @@
 | روش    | آدرس                              | توضیح |
 |--------|-----------------------------------|-------|
 | `GET`  | `/api/admin/listings`             | دریافت لیست همه آگهی‌ها (همه وضعیت‌ها) |
+| `POST` | `/api/admin/listings`             | ثبت آگهی به نام یک کاربر (**فقط SUPER_ADMIN**، `multipart/form-data` + `ownerId`) |
 | `PATCH`| `/api/admin/listings/:id`         | ویرایش کامل آگهی توسط ادمین |
 | `PATCH`| `/api/admin/listings/:id/approve` | تایید آگهی |
 | `PATCH`| `/api/admin/listings/:id/reject`  | رد آگهی با دلیل |
+
+---
+
+## ۰) `POST /api/admin/listings` — ثبت آگهی برای کاربر (سوپر ادمین)
+
+همان فیلدهای **`POST /api/listings`** به‌اضافه **`ownerId`** (UUID مالک آگهی).  
+**دسترسی:** فقط **`SUPER_ADMIN`** (`403` برای ادمین معمولی).
+
+```http
+POST /api/admin/listings
+Authorization: Bearer <superAdminAccessToken>
+Content-Type: multipart/form-data
+```
+
+فیلدهای فرم مثل ثبت عادی کاربر + **`ownerId`** + در صورت نیاز **`images[]`**.
 
 ---
 
@@ -33,11 +49,46 @@
 | `city` | UUID | فیلتر بر اساس شناسه شهر |
 | `page` | number | شماره صفحه (پیش‌فرض: `1`) |
 | `limit` | number | تعداد آیتم در صفحه (پیش‌فرض: `10`، حداکثر `100`) |
+| `title` | string | جستجو در عنوان (زیررشته، بدون حساسیت به حروف) |
+| `createdFrom` | ISO date | از تاریخ **ایجاد** آگهی (شامل همان روز از نیمه‌شب) |
+| `createdTo` | ISO date | تا تاریخ **ایجاد** آگهی (شامل تا آخر همان روز) |
+| `sort` | `NEWEST` \| `OLDEST` \| `PRICE_DESC` \| `PRICE_ASC` | مرتب‌سازی لیست (پیش‌فرض: `NEWEST`). برای قیمت، آگهی بدون `priceAmount` در انتهای لیست |
 
 ### نمونه درخواست
 
 ```http
 GET /api/admin/listings?page=1&limit=10&type=SELL&province=5a3f91f0-44d4-4f66-a39b-e1eb0a2b997f
+Authorization: Bearer <adminAccessToken>
+```
+
+فیلتر بازهٔ تاریخ **ایجاد** (`createdAt`):
+
+```http
+GET /api/admin/listings?createdFrom=2026-04-01&createdTo=2026-04-17&page=1&limit=20
+Authorization: Bearer <adminAccessToken>
+```
+
+می‌توانی فقط یکی از `createdFrom` یا `createdTo` را بفرستی. فرمت‌ها مثل `2026-04-01` یا `2026-04-17T12:00:00.000Z` قابل قبول است.
+
+### نمونه‌های مرتب‌سازی (`sort`)
+
+```http
+GET /api/admin/listings?sort=NEWEST&page=1&limit=20
+Authorization: Bearer <adminAccessToken>
+```
+
+```http
+GET /api/admin/listings?sort=OLDEST&page=1&limit=20
+Authorization: Bearer <adminAccessToken>
+```
+
+```http
+GET /api/admin/listings?sort=PRICE_DESC&page=1&limit=20
+Authorization: Bearer <adminAccessToken>
+```
+
+```http
+GET /api/admin/listings?sort=PRICE_ASC&page=1&limit=20
 Authorization: Bearer <adminAccessToken>
 ```
 
@@ -224,8 +275,7 @@ Authorization: Bearer <adminAccessToken>
 
 - وضعیت‌های قیمت آگهی: `FIXED`، `NEGOTIABLE`، `BARTER`
 - اگر `priceType = FIXED` باشد، `priceAmount` و `priceUnit` اجباری هستند.
-- مقادیر `priceUnit`:
-  - `TOMAN_PER_KILOGRAM`
-  - `TOMAN_PER_TON`
-  - `DOLLAR_PER_TON`
-  - `EURO_PER_TON`
+- مقادیر `priceUnit` (باید با `unit` آگهی هم‌خوان باشد وقتی `priceType=FIXED` است):
+  - `unit=KILOGRAM` → `TOMAN_PER_KILOGRAM`
+  - `unit=TON` → `TOMAN_PER_TON`، `DOLLAR_PER_TON`، `EURO_PER_TON`
+  - `unit=NUMBER` → `TOMAN_PER_NUMBER`، `DOLLAR_PER_NUMBER`، `EURO_PER_NUMBER`

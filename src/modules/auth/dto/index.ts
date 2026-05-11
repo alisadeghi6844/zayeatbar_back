@@ -1,5 +1,4 @@
 export * from './login.dto';
-export * from './register.dto';
 export * from './refresh-token.dto';
 export * from './refresh-access-response.dto';
 export * from './auth-me-response.dto';
@@ -7,5 +6,4 @@ export * from './send-otp.dto';
 export * from './send-otp-success.dto';
 export * from './verify-otp.dto';
 export * from './verify-otp-response.dto';
-export * from './complete-profile.dto';
-export * from './complete-profile-response.dto';
+export * from './login-logs.dto';

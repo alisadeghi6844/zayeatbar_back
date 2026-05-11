@@ -15,9 +15,10 @@ export default registerAs(
     synchronize: process.env.NODE_ENV === 'development',
     migrationsRun: process.env.NODE_ENV === 'production',
     logging: process.env.NODE_ENV === 'development',
-    ssl:
-      process.env.NODE_ENV === 'production'
-        ? { rejectUnauthorized: false }
-        : false,
+    ssl:false,
+    extra: {
+      ssl: false, // اضافه کردن این خط برای اطمینان
+      rejectUnauthorized: false, // اگر مجبور به استفاده از SSL هستید
+    },
   }),
 );

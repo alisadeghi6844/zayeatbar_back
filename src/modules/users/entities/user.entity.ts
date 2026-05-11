@@ -8,7 +8,12 @@ import {
   JoinColumn,
 } from 'typeorm';
 import { UuidBaseEntity } from '../../../common/entities/uuid-base.entity';
-import { SystemRole, UserMarketSide, UserType } from '../../../common/enums';
+import {
+  SystemRole,
+  UserMarketSide,
+  UserType,
+  UserVerificationLevel,
+} from '../../../common/enums';
 import { RefreshToken } from '../../auth/entities/refresh-token.entity';
 import { StoredFile } from '../../files/entities';
 
@@ -21,6 +26,10 @@ export class User extends UuidBaseEntity {
   @Index()
   @Column({ type: 'varchar', length: 255, nullable: true, unique: true })
   email?: string;
+
+  @Index()
+  @Column({ type: 'varchar', length: 10, nullable: true, unique: true })
+  nationalCode?: string;
 
   @Column({ type: 'varchar', length: 255, nullable: true, select: false })
   password?: string;
@@ -53,11 +62,22 @@ export class User extends UuidBaseEntity {
   @Column({ type: 'varchar', length: 100, nullable: true })
   role?: string;
 
+  /** Optional public profile bio; never required for verification level advancement. */
+  @Column({ type: 'text', nullable: true })
+  description?: string | null;
+
   @Column({ type: 'enum', enum: UserMarketSide, nullable: true })
   marketSide?: UserMarketSide | null;
 
   @Column({ type: 'boolean', default: false })
   isVerified: boolean;
+
+  @Column({
+    type: 'enum',
+    enum: UserVerificationLevel,
+    default: UserVerificationLevel.LEVEL_1_LOGGED_IN,
+  })
+  verificationLevel: UserVerificationLevel;
 
   @Column({ type: 'boolean', default: true })
   isActive: boolean;
@@ -77,6 +97,9 @@ export class User extends UuidBaseEntity {
 
   @Column({ type: 'varchar', length: 100, nullable: true })
   city?: string;
+
+  @Column({ type: 'jsonb', nullable: true })
+  businessCategoryIds?: string[] | null;
 
   @Column({ type: 'timestamp', nullable: true })
   lastLoginAt?: Date;

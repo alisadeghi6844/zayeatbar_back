@@ -1,8 +1,8 @@
-import { Module } from '@nestjs/common';
+import { forwardRef, Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { JwtModule } from '@nestjs/jwt';
-import { Otp, RefreshToken } from './entities';
+import { Otp, RefreshToken, UserLoginLog } from './entities';
 import { User } from '../users/entities/user.entity';
 import { AuthController } from './auth.controller';
 import { AdminAuthController } from './admin-auth.controller';
@@ -14,9 +14,9 @@ import { SmsModule } from '../sms/sms.module';
 
 @Module({
   imports: [
-    UsersModule,
+    forwardRef(() => UsersModule),
     SmsModule,
-    TypeOrmModule.forFeature([User, Otp, RefreshToken]),
+    TypeOrmModule.forFeature([User, Otp, RefreshToken, UserLoginLog]),
     JwtModule.registerAsync({
       imports: [ConfigModule],
       useFactory: (config: ConfigService) => ({

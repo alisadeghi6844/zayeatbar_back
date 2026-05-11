@@ -7,10 +7,25 @@ import { UsersController } from './users.controller';
 import { User } from './entities/user.entity';
 import { AuthGuard } from '../../common/guards/auth.guard';
 import { StoredFile } from '../files/entities';
+import { FeaturePlan } from '../billing/feature/entities/feature-plan.entity';
+import { UserFeature } from '../billing/feature/entities/user-feature.entity';
+import { SubscriptionPlan } from '../billing/subscription/entities/subscription-plan.entity';
+import { UserSubscription } from '../billing/subscription/entities/user-subscription.entity';
+import { CategoryModule } from '../category/category.module';
+import { Category } from '../category/entities/category.entity';
+import { LocationModule } from '../location/location.module';
 
 @Module({
   imports: [
-    TypeOrmModule.forFeature([User, StoredFile]),
+    TypeOrmModule.forFeature([
+      User,
+      StoredFile,
+      SubscriptionPlan,
+      FeaturePlan,
+      UserSubscription,
+      UserFeature,
+      Category,
+    ]),
     JwtModule.registerAsync({
       imports: [ConfigModule],
       useFactory: (config: ConfigService) => ({
@@ -18,6 +33,8 @@ import { StoredFile } from '../files/entities';
       }),
       inject: [ConfigService],
     }),
+    CategoryModule,
+    LocationModule,
   ],
   controllers: [UsersController],
   providers: [UsersService, AuthGuard],

@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { UserType } from '../../../common/enums';
+import { UserType, UserVerificationLevel } from '../../../common/enums';
 
 export class AuthMeResponseDto {
   @ApiProperty({ format: 'uuid' })
@@ -23,4 +23,7 @@ export class AuthMeResponseDto {
     example: true,
   })
   isProfileComplete: boolean;
+
+  @ApiProperty({ enum: UserVerificationLevel })
+  verificationLevel: UserVerificationLevel;
 }

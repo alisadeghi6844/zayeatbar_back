@@ -1,1 +1,6 @@
 node_modules
+
+# Environment files - DO NOT COMMIT THESE
+.env
+.env.development
+.env.production

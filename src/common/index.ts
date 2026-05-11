@@ -7,6 +7,7 @@ export * from './interfaces/pagination-result.interface';
 
 // DTOs
 export * from './dto/pagination.dto';
+export * from './dto/sort-query.dto';
 export * from './dto/response.dto';
 export * from './dto/id-param.dto';
 
@@ -25,6 +26,7 @@ export * from './guards/admin.guard';
 
 // Utils
 export * from './utils/swagger.utils';
+export * from './utils/query-sort.util';
 
 // Validations (shared class-validator constraints)
 export * from './validations';

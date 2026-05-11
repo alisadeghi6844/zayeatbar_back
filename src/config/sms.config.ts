@@ -56,7 +56,7 @@ export class SmsConfiguration {
 }
 
 function readSmsConfigurationFromEnv(): SmsConfiguration {
-  const templateRaw = process.env.SMSIR_TEMPLATE_ID;
+  const templateRaw = process.env.SMS_TEMPLATE_OTP_ID;
   let templateId: number | undefined;
   if (templateRaw !== undefined && templateRaw !== '') {
     const n = parseInt(templateRaw, 10);
@@ -71,7 +71,7 @@ function readSmsConfigurationFromEnv(): SmsConfiguration {
         process.env.SMS_MOCK === 'true' ||
         process.env.SMS_MOCK === '1' ||
         process.env.SMS_MOCK === 'yes',
-      apiKey: process.env.SMSIR_API_KEY ?? '',
+      apiKey: process.env.SMS_API_KEY ?? '',
       lineNumber: process.env.SMSIR_LINE_NUMBER ?? '',
       templateId,
       timeoutMs: parseInt(process.env.SMS_TIMEOUT ?? '5000', 10),

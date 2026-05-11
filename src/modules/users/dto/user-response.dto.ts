@@ -1,5 +1,111 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { UserMarketSide, UserType } from '../../../common/enums';
+import { BusinessCategoryDto } from './business-category.dto';
+import {
+  FeatureValueType,
+  SubscriptionType,
+  UserVerificationLevel,
+  UserMarketSide,
+  UserType,
+} from '../../../common/enums';
+
+class MeSubscriptionCatalogItemDto {
+  @ApiProperty()
+  code: string;
+
+  @ApiProperty()
+  name: string;
+
+  @ApiProperty({ enum: SubscriptionType })
+  type: SubscriptionType;
+
+  @ApiProperty()
+  durationDays: number;
+
+  @ApiProperty()
+  priceAmount: string;
+}
+
+class MeFeatureCatalogItemDto {
+  @ApiProperty()
+  code: string;
+
+  @ApiProperty()
+  name: string;
+
+  @ApiProperty()
+  featureCode: string;
+
+  @ApiProperty()
+  featureName: string;
+
+  @ApiProperty({ enum: FeatureValueType })
+  valueType: FeatureValueType;
+
+  @ApiProperty({
+    enum: ['BOOLEAN_FLAG', 'USAGE_COUNT', 'TIME_WINDOW'],
+  })
+  activationMode: 'BOOLEAN_FLAG' | 'USAGE_COUNT' | 'TIME_WINDOW';
+
+  @ApiProperty()
+  priceAmount: string;
+
+  @ApiPropertyOptional({ nullable: true })
+  grantValueBoolean?: boolean | null;
+
+  @ApiPropertyOptional({ nullable: true })
+  grantCount?: number | null;
+
+  @ApiPropertyOptional({ nullable: true })
+  grantDurationDays?: number | null;
+}
+
+class MeActiveSubscriptionItemDto {
+  @ApiProperty({ enum: SubscriptionType })
+  type: SubscriptionType;
+
+  @ApiProperty()
+  startAt: Date;
+
+  @ApiProperty()
+  endAt: Date;
+}
+
+class MeActiveFeatureItemDto {
+  @ApiProperty()
+  featureCode: string;
+
+  @ApiProperty()
+  featureName: string;
+
+  @ApiProperty({ enum: FeatureValueType })
+  valueType: FeatureValueType;
+
+  @ApiPropertyOptional({ format: 'uuid', nullable: true })
+  listingId?: string | null;
+
+  @ApiPropertyOptional({ nullable: true })
+  remainingCount?: number | null;
+
+  @ApiPropertyOptional({ nullable: true })
+  startAt?: Date | null;
+
+  @ApiPropertyOptional({ nullable: true })
+  endAt?: Date | null;
+}
+
+class MeBillingContextDto {
+  @ApiProperty({ type: [MeSubscriptionCatalogItemDto] })
+  subscriptionCatalog: MeSubscriptionCatalogItemDto[];
+
+  @ApiProperty({ type: [MeFeatureCatalogItemDto] })
+  featureCatalog: MeFeatureCatalogItemDto[];
+
+  @ApiProperty({ type: [MeActiveSubscriptionItemDto] })
+  activeSubscriptions: MeActiveSubscriptionItemDto[];
+
+  @ApiProperty({ type: [MeActiveFeatureItemDto] })
+  activeFeatures: MeActiveFeatureItemDto[];
+}
 
 export class UserResponseDto {
   @ApiProperty({
@@ -21,7 +127,7 @@ export class UserResponseDto {
   avatar?: string;
 
   @ApiPropertyOptional()
-  email?: string;
+  nationalCode?: string;
 
   @ApiPropertyOptional()
   firstName?: string;
@@ -34,6 +140,14 @@ export class UserResponseDto {
 
   @ApiPropertyOptional()
   city?: string;
+
+  @ApiPropertyOptional({
+    nullable: true,
+    maxLength: 2000,
+    description:
+      'معرفی/توضیح پروفایل؛ کاملاً اختیاری و برای ارتقا به LEVEL_2 احراز هویت الزام نیست',
+  })
+  description?: string | null;
 
   @ApiProperty({ enum: UserType })
   userType: UserType;
@@ -50,6 +164,12 @@ export class UserResponseDto {
   @ApiPropertyOptional({ enum: UserMarketSide, nullable: true })
   marketSide?: UserMarketSide | null;
 
+  @ApiPropertyOptional({
+    type: [BusinessCategoryDto],
+    description: 'Business category IDs',
+  })
+  businessCategoryIds?: BusinessCategoryDto[] | null;
+
   @ApiProperty()
   isVerified: boolean;
 
@@ -59,9 +179,19 @@ export class UserResponseDto {
   @ApiProperty()
   isBanned: boolean;
 
+  @ApiProperty({ enum: UserVerificationLevel })
+  verificationLevel: UserVerificationLevel;
+
   @ApiProperty()
   createdAt: Date;
 
   @ApiProperty()
   updatedAt: Date;
+
+  @ApiPropertyOptional({
+    type: MeBillingContextDto,
+    description:
+      'Billing context for frontend: active catalogs + currently active user entitlements',
+  })
+  billing?: MeBillingContextDto;
 }

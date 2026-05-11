@@ -1,6 +1,0 @@
-export declare enum ListingPriceUnit {
-    TOMAN_PER_KILOGRAM = "TOMAN_PER_KILOGRAM",
-    TOMAN_PER_TON = "TOMAN_PER_TON",
-    DOLLAR_PER_TON = "DOLLAR_PER_TON",
-    EURO_PER_TON = "EURO_PER_TON"
-}

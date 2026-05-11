@@ -4,7 +4,6 @@ import {
   IsOptional,
   IsEnum,
   IsPhoneNumber,
-  IsUUID,
   ValidateIf,
   Length,
   MinLength,
@@ -34,19 +33,19 @@ export class CreateUserDto {
   lastName?: string;
 
   @ApiPropertyOptional({
-    example: '5a3f91f0-44d4-4f66-a39b-e1eb0a2b997f',
-    format: 'uuid',
+    example: '8d2a8a40-f216-d674-6a06-4b1ee6d7881a',
   })
   @IsOptional()
-  @IsUUID()
+  @IsString()
+  @Length(1, 100)
   province?: string;
 
   @ApiPropertyOptional({
-    example: '070d0f4a-6f59-4ebf-8c2e-308f26436778',
-    format: 'uuid',
+    example: 'e246c00b-f167-8e1a-3937-04d618dbae30',
   })
   @IsOptional()
-  @IsUUID()
+  @IsString()
+  @Length(1, 100)
   city?: string;
 
   @ApiProperty({ enum: UserType, default: UserType.INDIVIDUAL })

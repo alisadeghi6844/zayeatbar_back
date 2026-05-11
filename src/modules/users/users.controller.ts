@@ -16,7 +16,7 @@ import {
   UploadedFile,
   BadRequestException,
 } from '@nestjs/common';
-import { ApiTags, ApiResponse, ApiQuery, ApiBody, ApiConsumes } from '@nestjs/swagger';
+import { ApiTags, ApiResponse, ApiQuery, ApiBody, ApiConsumes, ApiBearerAuth } from '@nestjs/swagger';
 import {
   ApiEndpoint,
   ApiAuth,
@@ -29,11 +29,16 @@ import {
   IdParamDto,
 } from '../../common';
 import { CreateUserDto } from './dto/create-user.dto';
+import { UpdateMeDto } from './dto/update-me.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { UserResponseDto } from './dto/user-response.dto';
-import { UsersService } from './users.service';
+import { UserPublicResponseDto } from './dto/user-public-response.dto';
+import { UserPublicProfileResponseDto } from './dto/user-public-profile-response.dto';
+import { BusinessCategoryDto } from './dto/business-category.dto';
+import { UsersService, UserPublicListingRow } from './users.service';
 import type { Request } from 'express';
-import { AuthGuard } from '../../common/guards/auth.guard';
+import { User } from './entities/user.entity';
+import { AuthGuard, OptionalAuthGuard } from '../../common/guards/auth.guard';
 import { FileInterceptor } from '@nestjs/platform-express';
 
 @ApiTags('users')
@@ -50,6 +55,29 @@ export class UsersController {
       throw new UnauthorizedException();
     }
     const user = await this.usersService.findMe(userId);
+    const billing = await this.usersService.getMyBillingContext(userId);
+    return {
+      ...this.toUserResponse(user),
+      billing,
+    };
+  }
+
+  @Patch('me')
+  @UseGuards(AuthGuard)
+  @ApiEndpoint(
+    'Update my profile',
+    'Update basic profile information for the authenticated user',
+  )
+  @ApiSuccessResponse('Profile updated successfully', UserResponseDto)
+  async updateMe(
+    @Req() req: Request,
+    @Body() updateMeDto: UpdateMeDto,
+  ): Promise<UserResponseDto> {
+    const userId = req.user?.id;
+    if (!userId) {
+      throw new UnauthorizedException();
+    }
+    const user = await this.usersService.updateMe(userId, updateMeDto);
     return this.toUserResponse(user);
   }
 
@@ -88,6 +116,19 @@ export class UsersController {
       throw new BadRequestException('Avatar file is required');
     }
     const user = await this.usersService.updateMyAvatar(userId, avatar);
+    return this.toUserResponse(user);
+  }
+
+  @Delete('me/avatar')
+  @UseGuards(AuthGuard)
+  @ApiEndpoint('Remove my avatar', 'Remove the avatar for the authenticated user')
+  @ApiSuccessResponse('Avatar removed successfully', UserResponseDto)
+  async removeMyAvatar(@Req() req: Request): Promise<UserResponseDto> {
+    const userId = req.user?.id;
+    if (!userId) {
+      throw new UnauthorizedException();
+    }
+    const user = await this.usersService.removeMyAvatar(userId);
     return this.toUserResponse(user);
   }
 
@@ -164,6 +205,157 @@ export class UsersController {
         hasPrev: result.hasPrev,
       },
     };
+  }
+
+  @Get('buyers')
+  @UseGuards(OptionalAuthGuard)
+  @ApiEndpoint(
+    'Get buyer users',
+    'Retrieve a paginated list of users who are buyers or both',
+  )
+  @ApiPaginationQuery()
+  @ApiQuery({
+    name: 'search',
+    required: false,
+    description: 'Search buyers by name or company',
+    example: 'احمد',
+  })
+  @ApiResponse({
+    status: 200,
+    description: 'Buyers retrieved successfully',
+    schema: {
+      allOf: [
+        {
+          properties: {
+            success: { type: 'boolean', example: true },
+            data: {
+              type: 'object',
+              properties: {
+                data: {
+                  type: 'array',
+                  items: { $ref: '#/components/schemas/UserPublicResponseDto' },
+                },
+                meta: {
+                  type: 'object',
+                  properties: {
+                    page: { type: 'number', example: 1 },
+                    limit: { type: 'number', example: 10 },
+                    total: { type: 'number', example: 100 },
+                    totalPages: { type: 'number', example: 10 },
+                    hasNext: { type: 'boolean', example: true },
+                    hasPrev: { type: 'boolean', example: false },
+                  },
+                },
+              },
+            },
+            timestamp: { type: 'string', example: '2024-01-01T00:00:00.000Z' },
+          },
+        },
+      ],
+    },
+  })
+  async findBuyers(
+    @Req() req: Request,
+    @Query() paginationDto: PaginationDto,
+    @Query('search') search?: string,
+  ) {
+    const result = await this.usersService.findBuyers(paginationDto, search);
+    const includePhone = !!req.user?.id;
+    return {
+      data: result.data.map((u) => this.toUserPublicResponse(u, includePhone)),
+      meta: {
+        page: result.page,
+        limit: result.limit,
+        total: result.total,
+        totalPages: result.totalPages,
+        hasNext: result.hasNext,
+        hasPrev: result.hasPrev,
+      },
+    };
+  }
+
+  @Get('sellers')
+  @UseGuards(OptionalAuthGuard)
+  @ApiEndpoint(
+    'Get seller users',
+    'Retrieve a paginated list of users who are sellers or both',
+  )
+  @ApiPaginationQuery()
+  @ApiQuery({
+    name: 'search',
+    required: false,
+    description: 'Search sellers by name or company',
+    example: 'احمد',
+  })
+  @ApiResponse({
+    status: 200,
+    description: 'Sellers retrieved successfully',
+    schema: {
+      allOf: [
+        {
+          properties: {
+            success: { type: 'boolean', example: true },
+            data: {
+              type: 'object',
+              properties: {
+                data: {
+                  type: 'array',
+                  items: { $ref: '#/components/schemas/UserPublicResponseDto' },
+                },
+                meta: {
+                  type: 'object',
+                  properties: {
+                    page: { type: 'number', example: 1 },
+                    limit: { type: 'number', example: 10 },
+                    total: { type: 'number', example: 100 },
+                    totalPages: { type: 'number', example: 10 },
+                    hasNext: { type: 'boolean', example: true },
+                    hasPrev: { type: 'boolean', example: false },
+                  },
+                },
+              },
+            },
+            timestamp: { type: 'string', example: '2024-01-01T00:00:00.000Z' },
+          },
+        },
+      ],
+    },
+  })
+  async findSellers(
+    @Req() req: Request,
+    @Query() paginationDto: PaginationDto,
+    @Query('search') search?: string,
+  ) {
+    const result = await this.usersService.findSellers(paginationDto, search);
+    const includePhone = !!req.user?.id;
+    return {
+      data: result.data.map((u) => this.toUserPublicResponse(u, includePhone)),
+      meta: {
+        page: result.page,
+        limit: result.limit,
+        total: result.total,
+        totalPages: result.totalPages,
+        hasNext: result.hasNext,
+        hasPrev: result.hasPrev,
+      },
+    };
+  }
+
+  @Get(':id/public')
+  @UseGuards(OptionalAuthGuard)
+  @ApiBearerAuth()
+  @ApiEndpoint(
+    'Get user public profile by id',
+    'Full public profile: membership dates, verification level, activity categories, company fields when applicable. Excludes national code and email. Includes `phone` only with a valid Bearer session.',
+  )
+  @ApiIdParam('id', 'User identifier')
+  @ApiSuccessResponse('User public profile retrieved successfully', UserPublicProfileResponseDto)
+  async findOnePublicById(
+    @Req() req: Request,
+    @Param() params: IdParamDto,
+  ): Promise<UserPublicProfileResponseDto> {
+    const user = await this.usersService.findOnePublicProfile(params.id);
+    return this.toUserPublicProfile(user, !!req.user?.id);
   }
 
   @Get(':id')
@@ -244,47 +436,70 @@ export class UsersController {
     return { message: 'User deactivated successfully' };
   }
 
-  private toUserResponse(user: {
-    id: string;
-    phone: string;
-    avatarPath?: string;
-    avatar?: string;
-    email?: string;
-    firstName?: string;
-    lastName?: string;
-    province?: string;
-    city?: string;
-    userType: UserResponseDto['userType'];
-    companyName?: string;
-    companyNationalId?: string;
-    role?: string;
-    marketSide?: UserResponseDto['marketSide'];
-    isVerified: boolean;
-    isActive: boolean;
-    isBanned: boolean;
-    createdAt: Date;
-    updatedAt: Date;
-  }): UserResponseDto {
+  private toUserResponse(user: User): UserResponseDto {
     return {
       id: user.id,
       phone: user.phone,
       avatarPath: user.avatarPath,
       avatar: user.avatarPath,
-      email: user.email,
+      nationalCode: user.nationalCode,
       firstName: user.firstName,
       lastName: user.lastName,
       province: user.province,
       city: user.city,
+      description: user.description ?? null,
       userType: user.userType,
       companyName: user.companyName,
       companyNationalId: user.companyNationalId,
       role: user.role,
       marketSide: user.marketSide,
+      businessCategoryIds: user.businessCategoryIds as unknown as BusinessCategoryDto[],
       isVerified: user.isVerified,
       isActive: user.isActive,
       isBanned: user.isBanned,
+      verificationLevel: user.verificationLevel,
       createdAt: user.createdAt,
       updatedAt: user.updatedAt,
+    };
+  }
+
+  private toUserPublicResponse(
+    user: UserPublicListingRow,
+    includePhone: boolean,
+  ): UserPublicResponseDto {
+    return {
+      id: user.id,
+      phone: includePhone ? user.phone : undefined,
+      avatarPath: user.avatarPath,
+      avatar: user.avatarPath,
+      firstName: user.firstName,
+      lastName: user.lastName,
+      province: user.province,
+      city: user.city,
+      provinceName: user.provinceName,
+      cityName: user.cityName,
+      description: user.description ?? null,
+      userType: user.userType,
+      companyName: user.companyName,
+      marketSide: user.marketSide,
+      businessCategoryIds: user.businessCategoryIds as unknown as BusinessCategoryDto[],
+      isVerified: user.isVerified,
+      createdAt: user.createdAt,
+    };
+  }
+
+  private toUserPublicProfile(
+    user: UserPublicListingRow,
+    includePhone: boolean,
+  ): UserPublicProfileResponseDto {
+    const base = this.toUserPublicResponse(user, includePhone);
+    return {
+      ...base,
+      companyNationalId: user.companyNationalId,
+      role: user.role,
+      verificationLevel: user.verificationLevel,
+      updatedAt: user.updatedAt,
+      lastLoginAt: user.lastLoginAt ?? null,
     };
   }
 }

@@ -7,36 +7,39 @@ import {
   HttpException,
   HttpStatus,
   ServiceUnavailableException,
-  ConflictException,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { InjectRepository } from '@nestjs/typeorm';
 import { JwtService } from '@nestjs/jwt';
 import type { JwtSignOptions } from '@nestjs/jwt';
 import { randomInt } from 'crypto';
-import { Repository } from 'typeorm';
+import { MoreThanOrEqual, Repository } from 'typeorm';
 import {
   LoginDto,
-  RegisterDto,
   RefreshTokenDto,
   SendOtpDto,
   VerifyOtpDto,
-  CompleteProfileDto,
   AuthMeResponseDto,
 } from './dto';
-import {
-  OTP_REGISTER_JWT_PURPOSE,
-  TEMP_TOKEN_EXPIRES,
-} from './auth.constants';
-import { Otp, RefreshToken } from './entities';
+import { Otp, RefreshToken, UserLoginLog } from './entities';
 import { User } from '../users/entities/user.entity';
 import * as bcrypt from 'bcrypt';
-import { SystemRole, UserType } from '../../common/enums';
-import { UsersService } from '../users/users.service';
+import {
+  SystemRole,
+  UserType,
+  UserVerificationLevel,
+} from '../../common/enums';
 import { normalizeIranianMobile } from '../../common/utils/iranian-phone.util';
+
+export type LoginClientContext = {
+  ip?: string;
+  userAgent?: string;
+};
 import { SmsService } from '../sms/sms.service';
 
 const OTP_TTL_MS = 2 * 60_000;
+const OTP_SEND_WINDOW_MS = 5 * 60_000;
+const OTP_SEND_MAX_CALLS_PER_WINDOW = 10;
 /** After this many wrong codes, OTP is invalidated (lockout on the next failed try when attempts > this). */
 const OTP_MAX_FAILED_ATTEMPTS = 5;
 const ADMIN_ACCESS_TOKEN_EXPIRES_IN = '1h';
@@ -44,8 +47,20 @@ const ADMIN_REFRESH_TOKEN_EXPIRES_IN = '1d';
 type JwtExpiresIn = NonNullable<JwtSignOptions['expiresIn']>;
 
 export type VerifyOtpResult =
-  | { isNewUser: false; accessToken: string; refreshToken: string }
-  | { isNewUser: true; tempToken: string };
+  { accessToken: string; refreshToken: string };
+
+export type LoginLogQuery = {
+  page?: number;
+  limit?: number;
+};
+
+export type LoginLogListResult = {
+  data: UserLoginLog[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+};
 
 @Injectable()
 export class AuthService {
@@ -63,15 +78,36 @@ export class AuthService {
     return `OTP|scope=${params.scope}|phone=${params.phone}|code=${params.code}|expiresAt=${params.expiresAt.toISOString()}`;
   }
 
+  private async enforceOtpSendRateLimit(phone: string): Promise<void> {
+    const windowStart = new Date(Date.now() - OTP_SEND_WINDOW_MS);
+    const recentRequestsCount = await this.otpRepository.count({
+      where: {
+        phone,
+        createdAt: MoreThanOrEqual(windowStart),
+      },
+    });
+
+    if (recentRequestsCount >= OTP_SEND_MAX_CALLS_PER_WINDOW) {
+      this.logger.warn(
+        `OTP send blocked phone=${phone} reason=rate_limit windowMs=${OTP_SEND_WINDOW_MS} limit=${OTP_SEND_MAX_CALLS_PER_WINDOW}`,
+      );
+      throw new HttpException(
+        'Too many OTP requests. Please try again later.',
+        HttpStatus.TOO_MANY_REQUESTS,
+      );
+    }
+  }
+
   constructor(
     private readonly configService: ConfigService,
-    private readonly usersService: UsersService,
     @InjectRepository(User)
     private readonly userRepository: Repository<User>,
     @InjectRepository(Otp)
     private readonly otpRepository: Repository<Otp>,
     @InjectRepository(RefreshToken)
     private readonly refreshTokenRepository: Repository<RefreshToken>,
+    @InjectRepository(UserLoginLog)
+    private readonly userLoginLogRepository: Repository<UserLoginLog>,
     private readonly smsService: SmsService,
     private readonly jwtService: JwtService,
   ) {
@@ -109,6 +145,29 @@ export class AuthService {
     return value * unitMs[unit];
   }
 
+  /** Persists full login history + updates users.lastLoginAt / lastLoginIp (latest for admin UI). */
+  private async recordLogin(
+    userId: string,
+    options: { ip?: string; userAgent?: string; scope: 'USER' | 'ADMIN' },
+  ): Promise<void> {
+    const now = new Date();
+    const ip = options.ip ? options.ip.slice(0, 45) : null;
+    const userAgent = options.userAgent ? options.userAgent.slice(0, 512) : null;
+    await this.userLoginLogRepository.save(
+      this.userLoginLogRepository.create({
+        userId,
+        loggedInAt: now,
+        ip,
+        userAgent,
+        scope: options.scope,
+      }),
+    );
+    await this.userRepository.update(
+      { id: userId },
+      { lastLoginAt: now, lastLoginIp: ip ?? undefined },
+    );
+  }
+
   async sendOtp(dto: SendOtpDto): Promise<{ success: true }> {
     const phone = normalizeIranianMobile(dto.phone);
     if (!phone) {
@@ -118,6 +177,7 @@ export class AuthService {
     this.logger.log(
       `OTP send requested phone=${phone} time=${new Date().toISOString()}`,
     );
+    await this.enforceOtpSendRateLimit(phone);
 
     const code = String(randomInt(10_000, 100_000));
     const expiresAt = new Date(Date.now() + OTP_TTL_MS);
@@ -150,7 +210,7 @@ export class AuthService {
     return { success: true };
   }
 
-  async verifyOtp(dto: VerifyOtpDto): Promise<VerifyOtpResult> {
+  async verifyOtp(dto: VerifyOtpDto, client?: LoginClientContext): Promise<VerifyOtpResult> {
     const phone = normalizeIranianMobile(dto.phone);
     if (!phone) {
       throw new BadRequestException('Invalid Iranian mobile number');
@@ -199,78 +259,35 @@ export class AuthService {
 
     await this.otpRepository.update(otp.id, { isUsed: true });
 
-    const user = await this.userRepository.findOne({ where: { phone } });
-
-    if (user) {
-      const { accessToken, refreshToken } = await this.generateTokens(user.id);
-      return { isNewUser: false, accessToken, refreshToken };
+    let user = await this.userRepository.findOne({ where: { phone } });
+    if (!user) {
+      user = await this.userRepository.save(
+        this.userRepository.create({
+          phone,
+          firstName: dto.firstName,
+          lastName: dto.lastName,
+          province: dto.province,
+          city: dto.city,
+          userType: dto.userType ?? UserType.INDIVIDUAL,
+          companyName: dto.companyName,
+          role: dto.role,
+          marketSide: dto.marketSide,
+          verificationLevel: UserVerificationLevel.LEVEL_1_LOGGED_IN,
+          isVerified: true,
+        }),
+      );
     }
-
-    const tempToken = this.jwtService.sign(
-      {
-        phone,
-        purpose: OTP_REGISTER_JWT_PURPOSE,
-      },
-      { expiresIn: TEMP_TOKEN_EXPIRES },
-    );
-
-    return { isNewUser: true, tempToken };
-  }
-
-  async completeProfile(
-    dto: CompleteProfileDto,
-    phoneFromTempToken: string,
-  ): Promise<{ accessToken: string; refreshToken: string }> {
-    const existing = await this.userRepository.findOne({
-      where: { phone: phoneFromTempToken },
-    });
-    if (existing) {
-      throw new ConflictException('User already registered with this phone');
-    }
-
-    const user = await this.userRepository.save(
-      this.userRepository.create({
-        phone: phoneFromTempToken,
-        firstName: dto.firstName,
-        lastName: dto.lastName,
-        province: dto.province,
-        city: dto.city,
-        userType: dto.userType,
-        companyName: dto.companyName,
-        role: dto.role,
-        marketSide: dto.marketSide,
-        isVerified: true,
-      }),
-    );
-
-    return this.generateTokens(user.id);
-  }
-
-  async register(registerDto: RegisterDto) {
-    const user = await this.usersService.create({
-      phone: registerDto.phone,
-      password: registerDto.password,
-      firstName: registerDto.firstName,
-      lastName: registerDto.lastName,
-      userType: registerDto.userType ?? UserType.INDIVIDUAL,
-      companyName: registerDto.companyName,
-      role: registerDto.role,
-      marketSide: registerDto.marketSide,
-    });
 
     const tokens = await this.generateTokens(user.id);
-    return {
-      user: {
-        id: user.id,
-        phone: user.phone,
-        firstName: user.firstName,
-        lastName: user.lastName,
-      },
-      ...tokens,
-    };
+    await this.recordLogin(user.id, {
+      ip: client?.ip,
+      userAgent: client?.userAgent,
+      scope: 'USER',
+    });
+    return tokens;
   }
 
-  async login(loginDto: LoginDto) {
+  async login(loginDto: LoginDto, client?: LoginClientContext) {
     const user = await this.userRepository.findOne({
       where: { phone: loginDto.phone },
       select: [
@@ -291,6 +308,11 @@ export class AuthService {
     }
 
     const tokens = await this.generateTokens(user.id);
+    await this.recordLogin(user.id, {
+      ip: client?.ip,
+      userAgent: client?.userAgent,
+      scope: 'USER',
+    });
     return {
       user: {
         id: user.id,
@@ -365,6 +387,7 @@ export class AuthService {
       lastName: userProfile.lastName ?? null,
       userType: userProfile.userType,
       isProfileComplete: hasFirstName && hasUserType,
+      verificationLevel: userProfile.verificationLevel,
     };
   }
 
@@ -380,6 +403,30 @@ export class AuthService {
       phone: userProfile.phone,
       firstName: userProfile.firstName,
       lastName: userProfile.lastName,
+    };
+  }
+
+  async getUserLoginLogs(
+    userId: string,
+    query: LoginLogQuery = {},
+  ): Promise<LoginLogListResult> {
+    const page = Math.max(1, Number(query.page ?? 1));
+    const limit = Math.min(100, Math.max(1, Number(query.limit ?? 20)));
+    const skip = (page - 1) * limit;
+
+    const [data, total] = await this.userLoginLogRepository.findAndCount({
+      where: { userId },
+      order: { loggedInAt: 'DESC' },
+      skip,
+      take: limit,
+    });
+
+    return {
+      data,
+      total,
+      page,
+      limit,
+      totalPages: Math.ceil(total / limit),
     };
   }
 
@@ -433,6 +480,7 @@ export class AuthService {
     }
 
     this.logger.log(`[Admin OTP] send requested phone=${phone}`);
+    await this.enforceOtpSendRateLimit(phone);
 
     const code = String(randomInt(10_000, 100_000));
     const expiresAt = new Date(Date.now() + OTP_TTL_MS);
@@ -459,7 +507,10 @@ export class AuthService {
     return { success: true };
   }
 
-  async adminVerifyOtp(dto: VerifyOtpDto): Promise<{ accessToken: string; refreshToken: string }> {
+  async adminVerifyOtp(
+    dto: VerifyOtpDto,
+    client?: LoginClientContext,
+  ): Promise<{ accessToken: string; refreshToken: string }> {
     const phone = normalizeIranianMobile(dto.phone);
     if (!phone) {
       throw new BadRequestException('Invalid Iranian mobile number');
@@ -509,6 +560,12 @@ export class AuthService {
     }
 
     this.logger.log(`[Admin OTP] login success phone=${phone}`);
-    return this.generateTokens(admin.id, 'ADMIN');
+    const tokens = await this.generateTokens(admin.id, 'ADMIN');
+    await this.recordLogin(admin.id, {
+      ip: client?.ip,
+      userAgent: client?.userAgent,
+      scope: 'ADMIN',
+    });
+    return tokens;
   }
 }

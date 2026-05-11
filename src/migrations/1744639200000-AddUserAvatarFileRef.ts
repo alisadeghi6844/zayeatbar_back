@@ -4,33 +4,47 @@ export class AddUserAvatarFileRef1744639200000 implements MigrationInterface {
   name = 'AddUserAvatarFileRef1744639200000';
 
   public async up(queryRunner: QueryRunner): Promise<void> {
-    await queryRunner.addColumn(
-      'users',
-      new TableColumn({
-        name: 'avatarFileId',
-        type: 'uuid',
-        isNullable: true,
-      }),
-    );
+    const hasAvatarFileId = await queryRunner.hasColumn('users', 'avatarFileId');
+    if (!hasAvatarFileId) {
+      await queryRunner.addColumn(
+        'users',
+        new TableColumn({
+          name: 'avatarFileId',
+          type: 'uuid',
+          isNullable: true,
+        }),
+      );
+    }
 
-    await queryRunner.createIndex(
-      'users',
-      new TableIndex({
-        name: 'IDX_users_avatarFileId',
-        columnNames: ['avatarFileId'],
-      }),
+    const usersTable = await queryRunner.getTable('users');
+    const hasAvatarIndex = usersTable?.indices.some(
+      (idx) => idx.name === 'IDX_users_avatarFileId',
     );
+    if (!hasAvatarIndex) {
+      await queryRunner.createIndex(
+        'users',
+        new TableIndex({
+          name: 'IDX_users_avatarFileId',
+          columnNames: ['avatarFileId'],
+        }),
+      );
+    }
 
-    await queryRunner.createForeignKey(
-      'users',
-      new TableForeignKey({
-        name: 'FK_users_avatarFileId_stored_files',
-        columnNames: ['avatarFileId'],
-        referencedTableName: 'stored_files',
-        referencedColumnNames: ['id'],
-        onDelete: 'SET NULL',
-      }),
+    const hasAvatarFk = usersTable?.foreignKeys.some(
+      (fk) => fk.name === 'FK_users_avatarFileId_stored_files',
     );
+    if (!hasAvatarFk) {
+      await queryRunner.createForeignKey(
+        'users',
+        new TableForeignKey({
+          name: 'FK_users_avatarFileId_stored_files',
+          columnNames: ['avatarFileId'],
+          referencedTableName: 'stored_files',
+          referencedColumnNames: ['id'],
+          onDelete: 'SET NULL',
+        }),
+      );
+    }
   }
 
   public async down(queryRunner: QueryRunner): Promise<void> {
@@ -41,7 +55,15 @@ export class AddUserAvatarFileRef1744639200000 implements MigrationInterface {
     if (fk) {
       await queryRunner.dropForeignKey('users', fk);
     }
-    await queryRunner.dropIndex('users', 'IDX_users_avatarFileId');
-    await queryRunner.dropColumn('users', 'avatarFileId');
+    const hasAvatarIndex = table?.indices.some(
+      (idx) => idx.name === 'IDX_users_avatarFileId',
+    );
+    if (hasAvatarIndex) {
+      await queryRunner.dropIndex('users', 'IDX_users_avatarFileId');
+    }
+    const hasAvatarFileId = await queryRunner.hasColumn('users', 'avatarFileId');
+    if (hasAvatarFileId) {
+      await queryRunner.dropColumn('users', 'avatarFileId');
+    }
   }
 }

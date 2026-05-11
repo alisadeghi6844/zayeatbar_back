@@ -1,14 +1,16 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
+import { Transform } from 'class-transformer';
 import {
   IsOptional,
   IsString,
   IsEnum,
   IsBoolean,
   Length,
+  MaxLength,
   IsUUID,
+  ValidateIf,
 } from 'class-validator';
-import { UserType } from '../../../common/enums';
-import { Transform } from 'class-transformer';
+import { UserType, UserVerificationLevel } from '../../../common/enums';
 
 export class AdminUpdateUserDto {
   @ApiPropertyOptional({ example: 'علی' })
@@ -47,20 +49,40 @@ export class AdminUpdateUserDto {
   role?: string;
 
   @ApiPropertyOptional({
-    example: '5a3f91f0-44d4-4f66-a39b-e1eb0a2b997f',
-    format: 'uuid',
+    example: '8d2a8a40-f216-d674-6a06-4b1ee6d7881a',
   })
   @IsOptional()
-  @IsUUID()
+  @IsString()
+  @Length(1, 100)
   province?: string;
 
   @ApiPropertyOptional({
-    example: '070d0f4a-6f59-4ebf-8c2e-308f26436778',
-    format: 'uuid',
+    example: 'e246c00b-f167-8e1a-3937-04d618dbae30',
   })
   @IsOptional()
-  @IsUUID()
+  @IsString()
+  @Length(1, 100)
   city?: string;
+
+  @ApiPropertyOptional({
+    nullable: true,
+    description:
+      'معرفی/توضیح پروفایل؛ اختیاری و برای LEVEL_2 احراز هویت لازم نیست. پاک کردن: null یا خالی بعد از trim',
+    maxLength: 2000,
+  })
+  @IsOptional()
+  @Transform(({ value }) => {
+    if (value === null || value === undefined) return value;
+    if (typeof value === 'string') {
+      const t = value.trim();
+      return t.length === 0 ? '' : value;
+    }
+    return value;
+  })
+  @ValidateIf((_object: unknown, v: unknown) => v !== null && v !== undefined && v !== '')
+  @IsString()
+  @MaxLength(2000)
+  description?: string | null;
 
   @ApiPropertyOptional({ example: 'uuid-of-avatar-file' })
   @IsOptional()
@@ -76,4 +98,9 @@ export class AdminUpdateUserDto {
   })
   @IsBoolean()
   isActive?: boolean;
+
+  @ApiPropertyOptional({ enum: UserVerificationLevel })
+  @IsOptional()
+  @IsEnum(UserVerificationLevel)
+  verificationLevel?: UserVerificationLevel;
 }

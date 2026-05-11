@@ -4,22 +4,22 @@ import { readFileSync } from 'fs';
 import { join } from 'path';
 
 type ProvinceRaw = {
-  id: number;
+  id: string;
   name: string;
   slug: string;
   tel_prefix: string;
 };
 
 type CityRaw = {
-  id: number;
+  province_id: string;
+  city_code: string;
   name: string;
   slug: string;
-  province_id: number;
   county_id: number;
 };
 
 type Province = Omit<ProvinceRaw, 'id'> & { id: string };
-type City = Omit<CityRaw, 'id' | 'province_id'> & {
+type City = Omit<CityRaw, 'province_id' | 'city_code'> & {
   id: string;
   province_id: string;
 };
@@ -43,8 +43,13 @@ export class LocationService {
       id: this.buildDeterministicUuid('province', province.id),
     }));
     this.cities = rawCities.map((city) => ({
-      ...city,
-      id: this.buildDeterministicUuid('city', city.id),
+      name: city.name,
+      slug: city.slug,
+      county_id: city.county_id,
+      id: this.buildDeterministicUuid(
+        'city',
+        `${city.province_id}:${city.city_code}`,
+      ),
       province_id: this.buildDeterministicUuid('province', city.province_id),
     }));
   }
@@ -95,9 +100,10 @@ export class LocationService {
     return this.cities.find((c) => c.id === cityId)?.name ?? null;
   }
 
-  private buildDeterministicUuid(prefix: string, numericId: number): string {
+  /** Deterministic id derived from national province / county codes in JSON. */
+  private buildDeterministicUuid(prefix: string, key: string): string {
     const hash = createHash('sha1')
-      .update(`${prefix}:${numericId}`)
+      .update(`${prefix}:${key}`)
       .digest('hex');
     return `${hash.slice(0, 8)}-${hash.slice(8, 12)}-${hash.slice(12, 16)}-${hash.slice(16, 20)}-${hash.slice(20, 32)}`;
   }

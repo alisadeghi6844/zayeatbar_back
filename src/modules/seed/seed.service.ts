@@ -15,21 +15,19 @@ export class SeedService implements OnModuleInit {
   ) {}
 
   async onModuleInit() {
-    await this.seedAdmin();
+    await this.seedSuperAdmin();
   }
 
-  private async seedAdmin() {
+  /** Ensures a bootstrap super-admin exists only when no user with this phone is present. */
+  private async seedSuperAdmin() {
     const rawPhone = '09935166911';
     const phone = normalizeIranianMobile(rawPhone) ?? rawPhone;
 
     const existing = await this.userRepository.findOne({ where: { phone } });
     if (existing) {
-      if (existing.systemRole !== SystemRole.ADMIN) {
-        await this.userRepository.update(existing.id, {
-          systemRole: SystemRole.ADMIN,
-        });
-        this.logger.log(`Admin role assigned to existing user phone=${phone}`);
-      }
+      this.logger.log(
+        `Seed super admin skipped — user already exists phone=${phone}`,
+      );
       return;
     }
 
@@ -38,12 +36,13 @@ export class SeedService implements OnModuleInit {
         phone,
         firstName: 'علی',
         lastName: 'صادقی',
-        systemRole: SystemRole.ADMIN,
+        systemRole: SystemRole.SUPER_ADMIN,
         userType: UserType.INDIVIDUAL,
         isVerified: true,
+        isActive: true,
       }),
     );
 
-    this.logger.log(`Admin user created phone=${phone}`);
+    this.logger.log(`Super admin user created phone=${phone}`);
   }
 }

@@ -15,6 +15,7 @@
 | `GET`    | `/api/categories/:categoryId/attributes`          | عمومی   | ویژگی‌های یک دسته‌بندی            |
 | `POST`   | `/api/admin/categories`                           | ادمین   | ایجاد دسته‌بندی جدید             |
 | `PATCH`  | `/api/admin/categories/:id`                       | ادمین   | ویرایش دسته‌بندی                  |
+| `PATCH`  | `/api/admin/categories/:id/homepage-visibility`   | ادمین   | تغییر وضعیت نمایش در صفحه اصلی    |
 | `DELETE` | `/api/admin/categories/:id`                       | ادمین   | حذف دسته‌بندی                     |
 | `GET`    | `/api/admin/categories`                           | ادمین   | همه دسته‌بندی‌ها (شامل غیرفعال)   |
 | `POST`   | `/api/admin/categories/:categoryId/attributes`    | ادمین   | افزودن ویژگی به دسته‌بندی         |
@@ -126,6 +127,7 @@ Authorization: Bearer <accessToken>
 | `slug`     | string  | بله    | شناسه URL-safe — فقط حروف کوچک، عدد و خط تیره       |
 | `image`    | string  | خیر   | آدرس تصویر (حداکثر ۵۰۰ کاراکتر)                     |
 | `isActive` | boolean | خیر   | پیش‌فرض: `true`                                      |
+| `showOnHomePage` | boolean | خیر   | نمایش در صفحه اصلی — پیش‌فرض: `false`               |
 | `parentId` | UUID    | خیر   | آی‌دی دسته‌بندی والد (برای ایجاد زیردسته)            |
 
 **پاسخ موفق — `201 Created`**
@@ -195,7 +197,8 @@ Authorization: Bearer <accessToken>
 ```json
 {
   "name": "موبایل و تبلت",
-  "isActive": false
+  "isActive": false,
+  "showOnHomePage": true
 }
 ```
 
@@ -227,6 +230,31 @@ Authorization: Bearer <accessToken>
 |-----|---------------------------------------------|
 | 400 | دسته‌بندی دارای زیردسته است و قابل حذف نیست|
 | 404 | دسته‌بندی پیدا نشد                          |
+
+---
+
+### `PATCH /api/admin/categories/:id/homepage-visibility`
+
+تغییر فلگ نمایش دسته‌بندی در صفحه اصلی.
+
+**Headers**
+```
+Authorization: Bearer <accessToken>
+```
+
+**Request Body**
+
+```json
+{
+  "showOnHomePage": true
+}
+```
+
+| فیلد | نوع | اجباری | توضیح |
+|------|-----|--------|-------|
+| `showOnHomePage` | boolean | بله | اگر `true` باشد، دسته‌بندی برای نمایش در صفحه اصلی علامت‌گذاری می‌شود |
+
+**پاسخ موفق — `200 OK`** — آبجکت کامل دسته‌بندی به‌روزرسانی‌شده.
 
 ---
 

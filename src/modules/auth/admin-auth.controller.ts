@@ -1,4 +1,5 @@
-import { Controller, Post, Body, HttpCode, HttpStatus } from '@nestjs/common';
+import { Controller, Post, Body, HttpCode, HttpStatus, Req } from '@nestjs/common';
+import type { Request } from 'express';
 import {
   ApiTags,
   ApiOperation,
@@ -9,8 +10,9 @@ import {
   ApiTooManyRequestsResponse,
 } from '@nestjs/swagger';
 import { AuthService } from './auth.service';
-import { SendOtpDto, VerifyOtpDto, SendOtpSuccessDto, CompleteProfileResponseDto } from './dto';
+import { SendOtpDto, VerifyOtpDto, SendOtpSuccessDto, VerifyOtpResponseDto } from './dto';
 import { SkipStandardResponse } from '../../common';
+import { getClientIp, getClientUserAgent } from '../../common/utils/client-ip.util';
 
 @ApiTags('Admin Auth')
 @Controller('admin/auth')
@@ -28,6 +30,9 @@ export class AdminAuthController {
   @ApiOkResponse({ type: SendOtpSuccessDto })
   @ApiUnauthorizedResponse({ description: 'شماره در سیستم وجود ندارد یا ادمین نیست' })
   @ApiBadRequestResponse({ description: 'فرمت شماره نامعتبر است' })
+  @ApiTooManyRequestsResponse({
+    description: 'درخواست OTP بیش از حد مجاز است (حداکثر 10 بار در 5 دقیقه)',
+  })
   @ApiServiceUnavailableResponse({ description: 'خطا در ارسال SMS' })
   adminSendOtp(@Body() dto: SendOtpDto): Promise<SendOtpSuccessDto> {
     return this.authService.adminSendOtp(dto);
@@ -41,13 +46,19 @@ export class AdminAuthController {
     description: 'کد OTP را تأیید می‌کند و در صورت صحت، accessToken و refreshToken صادر می‌کند.',
   })
   @ApiOkResponse({
-    type: CompleteProfileResponseDto,
+    type: VerifyOtpResponseDto,
     description: 'توکن‌های دسترسی ادمین',
   })
   @ApiBadRequestResponse({ description: 'کد نامعتبر یا منقضی شده' })
   @ApiUnauthorizedResponse({ description: 'کاربر ادمین نیست' })
   @ApiTooManyRequestsResponse({ description: 'تلاش‌های ناموفق زیاد — OTP باطل شد' })
-  adminVerifyOtp(@Body() dto: VerifyOtpDto): Promise<{ accessToken: string; refreshToken: string }> {
-    return this.authService.adminVerifyOtp(dto);
+  adminVerifyOtp(
+    @Body() dto: VerifyOtpDto,
+    @Req() req: Request,
+  ): Promise<{ accessToken: string; refreshToken: string }> {
+    return this.authService.adminVerifyOtp(dto, {
+      ip: getClientIp(req),
+      userAgent: getClientUserAgent(req),
+    });
   }
 }

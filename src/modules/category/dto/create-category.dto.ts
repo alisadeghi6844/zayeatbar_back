@@ -29,6 +29,16 @@ export class CreateCategoryDto {
   @IsBoolean()
   isActive?: boolean;
 
+  @ApiPropertyOptional({ example: false, default: false })
+  @IsOptional()
+  @Transform(({ value }) => {
+    if (typeof value === 'boolean') return value;
+    if (typeof value === 'string') return value.toLowerCase() === 'true';
+    return value;
+  })
+  @IsBoolean()
+  showOnHomePage?: boolean;
+
   @ApiPropertyOptional({ example: 'uuid-of-parent-category' })
   @IsOptional()
   @IsUUID()

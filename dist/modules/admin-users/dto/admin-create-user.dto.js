@@ -1,0 +1,106 @@
+"use strict";
+var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
+    var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
+    if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
+    else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
+    return c > 3 && r && Object.defineProperty(target, key, r), r;
+};
+var __metadata = (this && this.__metadata) || function (k, v) {
+    if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.AdminCreateUserDto = void 0;
+const swagger_1 = require("@nestjs/swagger");
+const class_transformer_1 = require("class-transformer");
+const class_validator_1 = require("class-validator");
+const enums_1 = require("../../../common/enums");
+class AdminCreateUserDto {
+}
+exports.AdminCreateUserDto = AdminCreateUserDto;
+__decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Iranian mobile; accepts 09…, 9…, +989… (stored as +989…)',
+        example: '09123456789',
+    }),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.Length)(8, 20),
+    __metadata("design:type", String)
+], AdminCreateUserDto.prototype, "phone", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ example: 'علی' }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.Length)(1, 100),
+    __metadata("design:type", String)
+], AdminCreateUserDto.prototype, "firstName", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ example: 'محمدی' }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.Length)(1, 100),
+    __metadata("design:type", String)
+], AdminCreateUserDto.prototype, "lastName", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ format: 'email' }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_transformer_1.Transform)(({ value }) => typeof value !== 'string' ? value : value.trim() || undefined),
+    (0, class_validator_1.IsEmail)(),
+    __metadata("design:type", String)
+], AdminCreateUserDto.prototype, "email", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ enum: enums_1.UserType, default: enums_1.UserType.INDIVIDUAL }),
+    (0, class_validator_1.IsEnum)(enums_1.UserType),
+    __metadata("design:type", String)
+], AdminCreateUserDto.prototype, "userType", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ example: 'شرکت نمونه' }),
+    (0, class_validator_1.ValidateIf)((o) => o.userType === enums_1.UserType.COMPANY),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.Length)(1, 200),
+    __metadata("design:type", String)
+], AdminCreateUserDto.prototype, "companyName", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ example: '1234567890' }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.Length)(1, 50),
+    __metadata("design:type", String)
+], AdminCreateUserDto.prototype, "companyNationalId", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ example: 'مدیر فروش' }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.Length)(1, 100),
+    __metadata("design:type", String)
+], AdminCreateUserDto.prototype, "role", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ example: '8d2a8a40-f216-d674-6a06-4b1ee6d7881a' }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.Length)(1, 100),
+    __metadata("design:type", String)
+], AdminCreateUserDto.prototype, "province", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ example: 'e246c00b-f167-8e1a-3937-04d618dbae30' }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.Length)(1, 100),
+    __metadata("design:type", String)
+], AdminCreateUserDto.prototype, "city", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ enum: enums_1.UserMarketSide }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsEnum)(enums_1.UserMarketSide),
+    __metadata("design:type", String)
+], AdminCreateUserDto.prototype, "marketSide", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        enum: enums_1.SystemRole,
+        default: enums_1.SystemRole.USER,
+        description: 'Initial system role (defaults to USER)',
+    }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsEnum)(enums_1.SystemRole),
+    __metadata("design:type", String)
+], AdminCreateUserDto.prototype, "systemRole", void 0);
+//# sourceMappingURL=admin-create-user.dto.js.map

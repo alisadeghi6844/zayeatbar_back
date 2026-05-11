@@ -5,11 +5,14 @@ import {
   JoinColumn,
   OneToMany,
   Index,
+  ValueTransformer,
 } from 'typeorm';
+import { normalizeNumericScaleString } from '../../../common/utils/numeric-string.util';
 import { UuidBaseEntity } from '../../../common/entities/uuid-base.entity';
 import {
   ListingPriceType,
   ListingPriceUnit,
+  ListingQuantityUnit,
   ListingStatus,
   ListingType,
 } from '../../../common/enums';
@@ -17,6 +20,13 @@ import { User } from '../../users/entities/user.entity';
 import { Category } from '../../category/entities';
 import { ListingMedia } from './listing-media.entity';
 import { ListingAttributeValue } from './listing-attribute-value.entity';
+
+const listingQuantityTransformer: ValueTransformer = {
+  to: (value: unknown) =>
+    value === null || value === undefined ? value : normalizeNumericScaleString(String(value)),
+  from: (value: unknown) =>
+    value === null || value === undefined ? value : normalizeNumericScaleString(String(value)),
+};
 
 @Entity('listings')
 @Index(['type', 'status'])
@@ -33,12 +43,18 @@ export class Listing extends UuidBaseEntity {
   @Column({ type: 'enum', enum: ListingStatus, default: ListingStatus.PENDING })
   status: ListingStatus;
 
-  @Column({ type: 'uuid' })
-  ownerId: string;
+  @Column({ type: 'uuid', nullable: true })
+  ownerId?: string | null;
 
-  @ManyToOne(() => User, { onDelete: 'CASCADE' })
+  @ManyToOne(() => User, { nullable: true, onDelete: 'SET NULL' })
   @JoinColumn({ name: 'ownerId' })
-  owner: User;
+  owner?: User | null;
+
+  @Column({ type: 'varchar', length: 20, nullable: true })
+  contactPhone?: string | null;
+
+  @Column({ type: 'varchar', length: 200, nullable: true })
+  companyName?: string | null;
 
   @Column({ type: 'uuid' })
   categoryId: string;
@@ -47,20 +63,30 @@ export class Listing extends UuidBaseEntity {
   @JoinColumn({ name: 'categoryId' })
   category: Category;
 
-  @Column({ type: 'numeric', precision: 18, scale: 3 })
+  @Column({
+    type: 'numeric',
+    precision: 18,
+    scale: 3,
+    transformer: listingQuantityTransformer,
+  })
   quantity: string;
 
-  @Column({ type: 'varchar', length: 30 })
-  unit: string;
+  @Column({
+    type: 'enum',
+    enum: ListingQuantityUnit,
+    enumName: 'listings_unit_enum',
+    default: ListingQuantityUnit.TON,
+  })
+  unit: ListingQuantityUnit;
 
   @Column({ type: 'text', nullable: true })
   description?: string | null;
 
-  @Column({ type: 'varchar', length: 100 })
-  province: string;
+  @Column({ type: 'varchar', length: 100, nullable: true })
+  province?: string | null;
 
-  @Column({ type: 'varchar', length: 100 })
-  city: string;
+  @Column({ type: 'varchar', length: 100, nullable: true })
+  city?: string | null;
 
   @Column({ type: 'enum', enum: ListingPriceType })
   priceType: ListingPriceType;
@@ -76,6 +102,9 @@ export class Listing extends UuidBaseEntity {
 
   @Column({ type: 'boolean', default: false })
   isFeatured: boolean;
+
+  @Column({ type: 'boolean', default: false })
+  showOnHomePage: boolean;
 
   /** Owner can hide listing from public without deleting it. */
   @Column({ type: 'boolean', default: true })

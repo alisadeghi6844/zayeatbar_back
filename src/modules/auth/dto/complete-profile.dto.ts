@@ -1,5 +1,12 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsString, IsEnum, ValidateIf, Length, IsUUID } from 'class-validator';
+import {
+  IsString,
+  IsEnum,
+  ValidateIf,
+  Length,
+  IsOptional,
+  MaxLength,
+} from 'class-validator';
 import { UserMarketSide, UserType } from '../../../common/enums';
 
 export class CompleteProfileDto {
@@ -13,23 +20,26 @@ export class CompleteProfileDto {
   @Length(1, 100)
   lastName: string;
 
-  @ApiProperty({
-    example: '5a3f91f0-44d4-4f66-a39b-e1eb0a2b997f',
-    format: 'uuid',
+  @ApiPropertyOptional({
+    example: '8d2a8a40-f216-d674-6a06-4b1ee6d7881a',
   })
-  @IsUUID()
-  province: string;
+  @IsOptional()
+  @IsString()
+  @Length(1, 100)
+  province?: string;
 
-  @ApiProperty({
-    example: '070d0f4a-6f59-4ebf-8c2e-308f26436778',
-    format: 'uuid',
+  @ApiPropertyOptional({
+    example: 'e246c00b-f167-8e1a-3937-04d618dbae30',
   })
-  @IsUUID()
-  city: string;
+  @IsOptional()
+  @IsString()
+  @Length(1, 100)
+  city?: string;
 
-  @ApiProperty({ enum: UserType })
+  @ApiPropertyOptional({ enum: UserType, default: UserType.INDIVIDUAL })
+  @IsOptional()
   @IsEnum(UserType)
-  userType: UserType;
+  userType?: UserType;
 
   @ApiPropertyOptional({ example: 'شرکت نمونه' })
   @ValidateIf((o: { userType: UserType }) => o.userType === UserType.COMPANY)
@@ -47,4 +57,14 @@ export class CompleteProfileDto {
   @ValidateIf((o: { marketSide?: UserMarketSide }) => o.marketSide !== undefined)
   @IsEnum(UserMarketSide)
   marketSide?: UserMarketSide;
+
+  @ApiPropertyOptional({
+    maxLength: 2000,
+    description:
+      'توضیح پروفایل؛ کاملاً اختیاری و برای رسیدن به LEVEL_2 احراز هویت لازم نیست',
+  })
+  @IsOptional()
+  @IsString()
+  @MaxLength(2000)
+  description?: string;
 }

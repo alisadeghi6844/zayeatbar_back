@@ -4,6 +4,8 @@ export class AddUserPasswordColumn1704067200001 implements MigrationInterface {
   name = 'AddUserPasswordColumn1704067200001';
 
   public async up(queryRunner: QueryRunner): Promise<void> {
+    const hasPassword = await queryRunner.hasColumn('users', 'password');
+    if (hasPassword) return;
     await queryRunner.addColumn(
       'users',
       new TableColumn({
@@ -16,6 +18,8 @@ export class AddUserPasswordColumn1704067200001 implements MigrationInterface {
   }
 
   public async down(queryRunner: QueryRunner): Promise<void> {
+    const hasPassword = await queryRunner.hasColumn('users', 'password');
+    if (!hasPassword) return;
     await queryRunner.dropColumn('users', 'password');
   }
 }

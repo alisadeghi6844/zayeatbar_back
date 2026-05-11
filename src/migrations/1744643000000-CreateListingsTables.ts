@@ -5,18 +5,40 @@ export class CreateListingsTables1744643000000 implements MigrationInterface {
 
   public async up(queryRunner: QueryRunner): Promise<void> {
     await queryRunner.query(`
-      CREATE TYPE "public"."listings_type_enum" AS ENUM ('BUY', 'SELL');
-      CREATE TYPE "public"."listings_status_enum" AS ENUM (
-        'PENDING',
-        'APPROVED',
-        'REJECTED'
-      );
-      CREATE TYPE "public"."listings_pricetype_enum" AS ENUM ('FIXED', 'NEGOTIABLE', 'BARTER');
-      CREATE TYPE "public"."listing_media_mediatype_enum" AS ENUM ('IMAGE', 'VIDEO');
+      DO $$
+      BEGIN
+        CREATE TYPE "public"."listings_type_enum" AS ENUM ('BUY', 'SELL');
+      EXCEPTION WHEN duplicate_object THEN NULL;
+      END
+      $$;
+    `);
+    await queryRunner.query(`
+      DO $$
+      BEGIN
+        CREATE TYPE "public"."listings_status_enum" AS ENUM ('PENDING', 'APPROVED', 'REJECTED');
+      EXCEPTION WHEN duplicate_object THEN NULL;
+      END
+      $$;
+    `);
+    await queryRunner.query(`
+      DO $$
+      BEGIN
+        CREATE TYPE "public"."listings_pricetype_enum" AS ENUM ('FIXED', 'NEGOTIABLE', 'BARTER');
+      EXCEPTION WHEN duplicate_object THEN NULL;
+      END
+      $$;
+    `);
+    await queryRunner.query(`
+      DO $$
+      BEGIN
+        CREATE TYPE "public"."listing_media_mediatype_enum" AS ENUM ('IMAGE', 'VIDEO');
+      EXCEPTION WHEN duplicate_object THEN NULL;
+      END
+      $$;
     `);
 
     await queryRunner.query(`
-      CREATE TABLE "listings" (
+      CREATE TABLE IF NOT EXISTS "listings" (
         "id" uuid NOT NULL DEFAULT uuid_generate_v4(),
         "createdAt" TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
         "updatedAt" TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
@@ -47,7 +69,7 @@ export class CreateListingsTables1744643000000 implements MigrationInterface {
     `);
 
     await queryRunner.query(`
-      CREATE TABLE "listing_media" (
+      CREATE TABLE IF NOT EXISTS "listing_media" (
         "id" uuid NOT NULL DEFAULT uuid_generate_v4(),
         "createdAt" TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
         "updatedAt" TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
@@ -61,7 +83,7 @@ export class CreateListingsTables1744643000000 implements MigrationInterface {
     `);
 
     await queryRunner.query(`
-      CREATE TABLE "listing_attribute_values" (
+      CREATE TABLE IF NOT EXISTS "listing_attribute_values" (
         "id" uuid NOT NULL DEFAULT uuid_generate_v4(),
         "createdAt" TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
         "updatedAt" TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
@@ -77,64 +99,104 @@ export class CreateListingsTables1744643000000 implements MigrationInterface {
       );
     `);
 
-    await queryRunner.query(`CREATE INDEX "IDX_listings_type_status" ON "listings" ("type", "status");`);
-    await queryRunner.query(`CREATE INDEX "IDX_listings_categoryId" ON "listings" ("categoryId");`);
-    await queryRunner.query(`CREATE INDEX "IDX_listings_city_province" ON "listings" ("city", "province");`);
-    await queryRunner.query(`CREATE INDEX "IDX_listings_createdAt" ON "listings" ("createdAt");`);
-    await queryRunner.query(`CREATE INDEX "IDX_listing_media_listing_order" ON "listing_media" ("listingId", "order");`);
+    await queryRunner.query(`CREATE INDEX IF NOT EXISTS "IDX_listings_type_status" ON "listings" ("type", "status");`);
+    await queryRunner.query(`CREATE INDEX IF NOT EXISTS "IDX_listings_categoryId" ON "listings" ("categoryId");`);
+    await queryRunner.query(`CREATE INDEX IF NOT EXISTS "IDX_listings_city_province" ON "listings" ("city", "province");`);
+    await queryRunner.query(`CREATE INDEX IF NOT EXISTS "IDX_listings_createdAt" ON "listings" ("createdAt");`);
+    await queryRunner.query(`CREATE INDEX IF NOT EXISTS "IDX_listing_media_listing_order" ON "listing_media" ("listingId", "order");`);
     await queryRunner.query(`
-      CREATE UNIQUE INDEX "UQ_listing_media_primary_per_listing"
+      CREATE UNIQUE INDEX IF NOT EXISTS "UQ_listing_media_primary_per_listing"
       ON "listing_media" ("listingId")
       WHERE "isPrimary" = true;
     `);
 
     await queryRunner.query(`
-      ALTER TABLE "listings"
-      ADD CONSTRAINT "FK_listings_ownerId_users"
-      FOREIGN KEY ("ownerId") REFERENCES "users"("id")
-      ON DELETE CASCADE;
+      DO $$
+      BEGIN
+        ALTER TABLE "listings"
+        ADD CONSTRAINT "FK_listings_ownerId_users"
+        FOREIGN KEY ("ownerId") REFERENCES "users"("id")
+        ON DELETE CASCADE;
+      EXCEPTION WHEN duplicate_object THEN NULL;
+      END
+      $$;
     `);
     await queryRunner.query(`
-      ALTER TABLE "listings"
-      ADD CONSTRAINT "FK_listings_categoryId_categories"
-      FOREIGN KEY ("categoryId") REFERENCES "categories"("id")
-      ON DELETE RESTRICT;
+      DO $$
+      BEGIN
+        ALTER TABLE "listings"
+        ADD CONSTRAINT "FK_listings_categoryId_categories"
+        FOREIGN KEY ("categoryId") REFERENCES "categories"("id")
+        ON DELETE RESTRICT;
+      EXCEPTION WHEN duplicate_object THEN NULL;
+      END
+      $$;
     `);
     await queryRunner.query(`
-      ALTER TABLE "listings"
-      ADD CONSTRAINT "FK_listings_reviewedByAdminId_users"
-      FOREIGN KEY ("reviewedByAdminId") REFERENCES "users"("id")
-      ON DELETE SET NULL;
+      DO $$
+      BEGIN
+        ALTER TABLE "listings"
+        ADD CONSTRAINT "FK_listings_reviewedByAdminId_users"
+        FOREIGN KEY ("reviewedByAdminId") REFERENCES "users"("id")
+        ON DELETE SET NULL;
+      EXCEPTION WHEN duplicate_object THEN NULL;
+      END
+      $$;
     `);
     await queryRunner.query(`
-      ALTER TABLE "listing_media"
-      ADD CONSTRAINT "FK_listing_media_listingId_listings"
-      FOREIGN KEY ("listingId") REFERENCES "listings"("id")
-      ON DELETE CASCADE;
+      DO $$
+      BEGIN
+        ALTER TABLE "listing_media"
+        ADD CONSTRAINT "FK_listing_media_listingId_listings"
+        FOREIGN KEY ("listingId") REFERENCES "listings"("id")
+        ON DELETE CASCADE;
+      EXCEPTION WHEN duplicate_object THEN NULL;
+      END
+      $$;
     `);
     await queryRunner.query(`
-      ALTER TABLE "listing_media"
-      ADD CONSTRAINT "FK_listing_media_fileId_stored_files"
-      FOREIGN KEY ("fileId") REFERENCES "stored_files"("id")
-      ON DELETE CASCADE;
+      DO $$
+      BEGIN
+        ALTER TABLE "listing_media"
+        ADD CONSTRAINT "FK_listing_media_fileId_stored_files"
+        FOREIGN KEY ("fileId") REFERENCES "stored_files"("id")
+        ON DELETE CASCADE;
+      EXCEPTION WHEN duplicate_object THEN NULL;
+      END
+      $$;
     `);
     await queryRunner.query(`
-      ALTER TABLE "listing_attribute_values"
-      ADD CONSTRAINT "FK_lav_listingId_listings"
-      FOREIGN KEY ("listingId") REFERENCES "listings"("id")
-      ON DELETE CASCADE;
+      DO $$
+      BEGIN
+        ALTER TABLE "listing_attribute_values"
+        ADD CONSTRAINT "FK_lav_listingId_listings"
+        FOREIGN KEY ("listingId") REFERENCES "listings"("id")
+        ON DELETE CASCADE;
+      EXCEPTION WHEN duplicate_object THEN NULL;
+      END
+      $$;
     `);
     await queryRunner.query(`
-      ALTER TABLE "listing_attribute_values"
-      ADD CONSTRAINT "FK_lav_attributeId_category_attributes"
-      FOREIGN KEY ("attributeId") REFERENCES "category_attributes"("id")
-      ON DELETE RESTRICT;
+      DO $$
+      BEGIN
+        ALTER TABLE "listing_attribute_values"
+        ADD CONSTRAINT "FK_lav_attributeId_category_attributes"
+        FOREIGN KEY ("attributeId") REFERENCES "category_attributes"("id")
+        ON DELETE RESTRICT;
+      EXCEPTION WHEN duplicate_object THEN NULL;
+      END
+      $$;
     `);
     await queryRunner.query(`
-      ALTER TABLE "listing_attribute_values"
-      ADD CONSTRAINT "FK_lav_optionId_attribute_options"
-      FOREIGN KEY ("optionId") REFERENCES "attribute_options"("id")
-      ON DELETE SET NULL;
+      DO $$
+      BEGIN
+        ALTER TABLE "listing_attribute_values"
+        ADD CONSTRAINT "FK_lav_optionId_attribute_options"
+        FOREIGN KEY ("optionId") REFERENCES "attribute_options"("id")
+        ON DELETE SET NULL;
+      EXCEPTION WHEN duplicate_object THEN NULL;
+      END
+      $$;
     `);
   }
 

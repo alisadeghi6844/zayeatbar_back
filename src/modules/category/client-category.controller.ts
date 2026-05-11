@@ -1,5 +1,5 @@
-import { Controller, Get, Param, ParseUUIDPipe } from '@nestjs/common';
-import { ApiOperation, ApiTags } from '@nestjs/swagger';
+import { Controller, Get, Param, ParseUUIDPipe, Query } from '@nestjs/common';
+import { ApiOperation, ApiQuery, ApiTags } from '@nestjs/swagger';
 import { CategoryService } from './category.service';
 import { AttributeService } from './attribute.service';
 
@@ -19,8 +19,21 @@ export class ClientCategoryController {
   @ApiOperation({
     summary: '[Client] Active category tree (for listing / ad creation)',
   })
-  listCategories() {
-    return this.categoryService.findAllPublic();
+  @ApiQuery({
+    name: 'showOnHomePage',
+    required: false,
+    type: Boolean,
+    description:
+      'When true, returns only categories flagged by admin for homepage (still active only).',
+  })
+  listCategories(@Query('showOnHomePage') showOnHomePage?: string | boolean) {
+    const parsed =
+      typeof showOnHomePage === 'boolean'
+        ? showOnHomePage
+        : typeof showOnHomePage === 'string'
+          ? showOnHomePage.toLowerCase() === 'true'
+          : undefined;
+    return this.categoryService.findAllPublic({ showOnHomePage: parsed });
   }
 
   @Get('categories/:categoryId/attributes')

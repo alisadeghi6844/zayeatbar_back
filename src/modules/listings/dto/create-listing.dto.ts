@@ -15,7 +15,12 @@ import {
   MaxLength,
   Min,
 } from 'class-validator';
-import { ListingPriceType, ListingPriceUnit, ListingType } from '../../../common/enums';
+import {
+  ListingPriceType,
+  ListingPriceUnit,
+  ListingQuantityUnit,
+  ListingType,
+} from '../../../common/enums';
 import { plainToInstance, Type } from 'class-transformer';
 import { ListingAttributeInputDto } from './listing-attribute-input.dto';
 
@@ -39,10 +44,13 @@ export class CreateListingDto {
   @IsPositive()
   quantity: number;
 
-  @ApiProperty({ example: 'ton' })
-  @IsString()
-  @MaxLength(30)
-  unit: string;
+  @ApiProperty({
+    enum: ListingQuantityUnit,
+    example: ListingQuantityUnit.TON,
+    description: 'TON=تن، KILOGRAM=کیلوگرم، NUMBER=عدد',
+  })
+  @IsEnum(ListingQuantityUnit)
+  unit: ListingQuantityUnit;
 
   @ApiPropertyOptional({ example: 'تحویل در محل' })
   @IsOptional()
@@ -84,6 +92,8 @@ export class CreateListingDto {
     enum: ListingPriceUnit,
     example: ListingPriceUnit.TOMAN_PER_KILOGRAM,
     nullable: true,
+    description:
+      'When priceType is FIXED: must match `unit` — KILOGRAM → TOMAN_PER_KILOGRAM; TON → TOMAN_PER_TON | DOLLAR_PER_TON | EURO_PER_TON; NUMBER → TOMAN_PER_NUMBER | DOLLAR_PER_NUMBER | EURO_PER_NUMBER.',
   })
   @ValidateIf((o) => o.priceType === ListingPriceType.FIXED || o.priceUnit !== undefined)
   @IsNotEmpty()

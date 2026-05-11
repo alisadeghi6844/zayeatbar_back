@@ -5,15 +5,19 @@ export class AddUserMarketSide1744647000000 implements MigrationInterface {
 
   public async up(queryRunner: QueryRunner): Promise<void> {
     await queryRunner.query(
-      `CREATE TYPE "public"."users_marketside_enum" AS ENUM('BUYER', 'SELLER', 'BOTH')`,
+      `DO $$ BEGIN
+        CREATE TYPE "public"."users_marketside_enum" AS ENUM('BUYER', 'SELLER', 'BOTH');
+      EXCEPTION
+        WHEN duplicate_object THEN null;
+      END $$;`,
     );
     await queryRunner.query(
-      `ALTER TABLE "users" ADD "marketSide" "public"."users_marketside_enum"`,
+      `ALTER TABLE "users" ADD COLUMN IF NOT EXISTS "marketSide" "public"."users_marketside_enum"`,
     );
   }
 
   public async down(queryRunner: QueryRunner): Promise<void> {
-    await queryRunner.query(`ALTER TABLE "users" DROP COLUMN "marketSide"`);
-    await queryRunner.query(`DROP TYPE "public"."users_marketside_enum"`);
+    await queryRunner.query(`ALTER TABLE "users" DROP COLUMN IF EXISTS "marketSide"`);
+    await queryRunner.query(`DROP TYPE IF EXISTS "public"."users_marketside_enum"`);
   }
 }

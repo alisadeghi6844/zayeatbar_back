@@ -28,6 +28,7 @@ import { CategoryService } from './category.service';
 import {
   CategoryFilterQueryDto,
   CreateCategoryDto,
+  SetCategoryHomepageVisibilityDto,
   UpdateCategoryDto,
 } from './dto';
 import { AdminOnly } from '../../common/decorators/admin-only.decorator';
@@ -55,6 +56,7 @@ export class CategoryController {
       properties: {
         name: { type: 'string' },
         isActive: { type: 'boolean' },
+        showOnHomePage: { type: 'boolean' },
         parentId: { type: 'string', format: 'uuid' },
         imageFileId: { type: 'string', format: 'uuid' },
         image: { type: 'string', format: 'binary' },
@@ -118,6 +120,7 @@ export class CategoryController {
       properties: {
         name: { type: 'string' },
         isActive: { type: 'boolean' },
+        showOnHomePage: { type: 'boolean' },
         parentId: { type: 'string', format: 'uuid' },
         imageFileId: { type: 'string', format: 'uuid' },
         image: { type: 'string', format: 'binary' },
@@ -141,6 +144,16 @@ export class CategoryController {
       dto.imageFileId = stored.id;
     }
     return this.categoryService.update(id, dto);
+  }
+
+  @Patch('admin/categories/:id/homepage-visibility')
+  @AdminOnly()
+  @ApiOperation({ summary: '[Admin] Set category homepage visibility flag' })
+  setHomepageVisibility(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: SetCategoryHomepageVisibilityDto,
+  ) {
+    return this.categoryService.setHomepageVisibility(id, dto.showOnHomePage);
   }
 
   @Delete('admin/categories/:id')

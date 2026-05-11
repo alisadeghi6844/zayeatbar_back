@@ -13,6 +13,11 @@ import { FilesModule } from './modules/files/files.module';
 import { AccountModule } from './modules/account/account.module';
 import { LocationModule } from './modules/location/location.module';
 import { ListingsModule } from './modules/listings/listings.module';
+import { BillingModule } from './modules/billing/billing.module';
+import { PriceModule } from './price/price.module';
+import { BlogModule } from './modules/blog/blog.module';
+import { ContactModule } from './modules/contact/contact.module';
+import { SpecialBannersModule } from './modules/special-banners/special-banners.module';
 
 @Module({
   imports: [
@@ -41,6 +46,11 @@ import { ListingsModule } from './modules/listings/listings.module';
     AccountModule,
     LocationModule,
     ListingsModule,
+    BillingModule,
+    PriceModule,
+    BlogModule,
+    ContactModule,
+    SpecialBannersModule,
   ],
   controllers: [AppController],
   providers: [AppService],

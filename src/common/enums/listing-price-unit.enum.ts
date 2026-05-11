@@ -3,4 +3,8 @@ export enum ListingPriceUnit {
   TOMAN_PER_TON = 'TOMAN_PER_TON',
   DOLLAR_PER_TON = 'DOLLAR_PER_TON',
   EURO_PER_TON = 'EURO_PER_TON',
+  /** Use when listing `unit` is NUMBER */
+  TOMAN_PER_NUMBER = 'TOMAN_PER_NUMBER',
+  DOLLAR_PER_NUMBER = 'DOLLAR_PER_NUMBER',
+  EURO_PER_NUMBER = 'EURO_PER_NUMBER',
 }

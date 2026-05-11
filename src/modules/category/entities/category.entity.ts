@@ -24,8 +24,12 @@ export class Category extends UuidBaseEntity {
   @JoinColumn({ name: 'imageFileId' })
   imageFile?: StoredFile | null;
 
-  @ApiPropertyOptional({ example: '/uploads/categories/file-name.jpg' })
-  imagePath?: string;
+  /** مسیر عمومی فایل تصویر (مثل `/uploads/categories/...`)؛ اگر عکس نباشد `null`. */
+  @ApiPropertyOptional({
+    example: '/uploads/categories/file-name.jpg',
+    nullable: true,
+  })
+  imagePath?: string | null;
 
   @ApiPropertyOptional({ example: 'فلزات' })
   parentName?: string | null;
@@ -33,6 +37,10 @@ export class Category extends UuidBaseEntity {
   @ApiProperty({ example: true })
   @Column({ type: 'boolean', default: true })
   isActive: boolean;
+
+  @ApiProperty({ example: false })
+  @Column({ type: 'boolean', default: false })
+  showOnHomePage: boolean;
 
   @ApiPropertyOptional({ type: () => Category })
   @ManyToOne(() => Category, (cat) => cat.children, {

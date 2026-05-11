@@ -65,6 +65,11 @@ export class CreateAuthTables1704067200000 implements MigrationInterface {
             isNullable: true,
           },
           {
+            name: 'businessCategoryIds',
+            type: 'jsonb',
+            isNullable: true,
+          },
+          {
             name: 'isVerified',
             type: 'boolean',
             default: false,
